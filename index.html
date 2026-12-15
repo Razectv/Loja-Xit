@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BOOYAH VIP STORE | Cheats Android, iOS & Free Fire</title>
+  <style>
+    :root {
+      --bg: #07080d;
+      --bg-grid: rgba(255, 138, 0, 0.04);
+      --surface: #0f121b;
+      --surface-2: #161b29;
+      --border: #242c40;
+      --neon-orange: #ff8a00;
+      --neon-gold: #ffd000;
+      --neon-cyan: #00f0ff;
+      --neon-green: #00ff88;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ab354;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 138, 0, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(0, 240, 255, 0.10), transparent 35%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 85px;
+    }
+
+    /* Evita zoom automático no mobile */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    /* Header Neon */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 8, 13, 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 138, 0, 0.28);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--neon-orange), var(--neon-gold));
+      color: #090a0f;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 0 16px rgba(255, 138, 0, 0.55);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #ffffff, var(--neon-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--neon-green);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      display: inline-block;
+    }
+
+    .header-btn {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: var(--whatsapp);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 14px rgba(37, 211, 102, 0.18);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Banner Free Fire */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #151927 0%, #0d1019 60%, #1c130a 100%);
+      border: 1px solid rgba(255, 138, 0, 0.35);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 28px rgba(255, 138, 0, 0.10);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "BOOYAH";
+      position: absolute;
+      right: -10px;
+      bottom: -14px;
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: rgba(255, 138, 0, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(255, 138, 0, 0.2), rgba(255, 208, 0, 0.15));
+      color: var(--neon-gold);
+      border: 1px solid rgba(255, 208, 0, 0.4);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h2 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero h2 span {
+      color: var(--neon-orange);
+      text-shadow: 0 0 12px rgba(255, 138, 0, 0.45);
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 650px;
+    }
+
+    /* Busca e Abas */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 15px;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--neon-orange);
+      box-shadow: 0 0 15px rgba(255, 138, 0, 0.22);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold));
+      color: #08090d;
+      border-color: var(--neon-gold);
+      box-shadow: 0 0 16px rgba(255, 138, 0, 0.4);
+    }
+
+    /* Seções */
+    .category-section {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .section-count {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Grid de Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--surface) 0%, #0b0e16 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 13px;
+      transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card.card-android:hover {
+      border-color: rgba(0, 255, 136, 0.5);
+      box-shadow: 0 6px 24px rgba(0, 255, 136, 0.12);
+    }
+
+    .card.card-ios:hover {
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 6px 24px rgba(0, 240, 255, 0.12);
+    }
+
+    .card.card-ff:hover {
+      border-color: rgba(255, 138, 0, 0.55);
+      box-shadow: 0 6px 24px rgba(255, 138, 0, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plat-badge {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.5px;
+    }
+
+    .plat-android {
+      background: rgba(0, 255, 136, 0.12);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 136, 0.38);
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.12);
+    }
+
+    .plat-ios {
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--neon-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.12);
+    }
+
+    .plat-ff {
+      background: rgba(255, 138, 0, 0.14);
+      color: var(--neon-gold);
+      border: 1px solid rgba(255, 138, 0, 0.42);
+      box-shadow: 0 0 10px rgba(255, 138, 0, 0.14);
+    }
+
+    .stock-tag {
+      font-size: 11px;
+      color: var(--neon-green);
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 9px;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* Seletor de Planos Neon */
+    .plan-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .plan-btn {
+      background: #080a10;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .plan-btn span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .plan-btn strong {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .plan-btn.active {
+      border-color: var(--neon-orange);
+      background: rgba(255, 138, 0, 0.13);
+      box-shadow: 0 0 12px rgba(255, 138, 0, 0.22);
+    }
+
+    .plan-btn.active span {
+      color: var(--neon-gold);
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .price-box strong {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .buy-btn {
+      background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
+      color: #031409;
+      border: none;
+      padding: 11px 15px;
+      border-radius: 11px;
+      font-weight: 900;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(37, 211, 102, 0.32);
+      transition: transform 0.12s, box-shadow 0.2s;
+    }
+
+    .buy-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Modal Checkout WhatsApp */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 8, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid rgba(255, 138, 0, 0.4);
+      box-shadow: 0 0 35px rgba(255, 138, 0, 0.18);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .modal {
+        border-radius: 18px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(26px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--neon-gold);
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .alert-platform {
+      background: rgba(255, 138, 0, 0.12);
+      border: 1px solid rgba(255, 138, 0, 0.42);
+      color: #fde68a;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .summary-box {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #080a10;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+
+    .preview-box {
+      background: #080a10;
+      border: 1px dashed rgba(37, 211, 102, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.48;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
+      color: #031409;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.38);
+    }
+
+    .btn-whatsapp:active {
+      background: var(--whatsapp-dark);
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">FF</div>
+      <div class="brand-text">
+        <h1>BOOYAH VIP STORE</h1>
+        <span><i class="pulse-dot"></i> Online no WhatsApp</span>
+      </div>
+    </div>
+    <a id="headerSupportLink" href="#" target="_blank" class="header-btn">💬 Suporte</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">🔥 LOJA OFICIAL • ENTREGA RÁPIDA</span>
+      <h2>Domine a partida com <span>Android, iOS & Free Fire</span></h2>
+      <p>Selecione sua plataforma, escolha o plano de <b>1 Dia (R$ 15)</b>, <b>7 Dias (R$ 30)</b> ou <b>30 Dias (R$ 50)</b> e envie seu pedido direto para o WhatsApp.</p>
+    </section>
+
+    <section class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar painel, holograma, proxy, bypass, guest..." oninput="renderCatalog()" />
+      <div class="tabs">
+        <button class="tab active" onclick="setCategory('todos', this)">⚡ Todos</button>
+        <button class="tab" onclick="setCategory('android', this)">🤖 Cheats Android</button>
+        <button class="tab" onclick="setCategory('ios', this)">🍎 Cheats iOS</button>
+        <button class="tab" onclick="setCategory('ff', this)">🔥 Produtos Free Fire</button>
+      </div>
+    </section>
+
+    <div id="catalogContainer"></div>
+  </main>
+
+  <!-- MODAL CHECKOUT WHATSAPP -->
+  <div class="modal-backdrop" id="whatsappModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📲 Finalizar Pedido no WhatsApp</h3>
+        <button class="close-btn" onclick="closeModal('whatsappModal')">✕</button>
+      </div>
+
+      <div id="platformWarningBox" class="alert-platform"></div>
+
+      <div class="summary-box">
+        <div>
+          <strong id="selProductName" style="display:block; font-size:15px;">Produto</strong>
+          <small id="selProductMeta" style="color:var(--neon-cyan); font-size:12px; font-weight:800;">Plataforma • Plano</small>
+        </div>
+        <strong id="selProductPrice" style="color:var(--neon-gold); font-size:20px; font-weight:900;">R$ 0,00</strong>
+      </div>
+
+      <div class="form-group">
+        <label>Seu Nome ou Nick</label>
+        <input type="text" id="custName" class="form-control" placeholder="Ex: João / @nickff" oninput="updateMessagePreview()" />
+      </div>
+
+      <div class="form-group">
+        <label>Seu WhatsApp (com DDD)</label>
+        <input type="tel" inputmode="numeric" id="custPhone" class="form-control" placeholder="Ex: 65996674273" oninput="updateMessagePreview()" />
+      </div>
+
+      <label style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
+        Resumo que será enviado no WhatsApp:
+      </label>
+      <div class="preview-box" id="waMessagePreview"></div>
+
+      <button class="btn-whatsapp" onclick="sendOrderToWhatsApp()">
+        🚀 Enviar Pedido e Receber Pix
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Número do WhatsApp configurado (DDI 55 + DDD + número)
+    const WHATSAPP_NUMBER = "5565996674273";
+
+    const STANDARD_PLANS = [
+      { id: "1d", label: "1 Dia", price: 15.00 },
+      { id: "7d", label: "7 Dias", price: 30.00 },
+      { id: "30d", label: "30 Dias", price: 50.00 }
+    ];
+
+    const PRODUCTS = [
+      // ==================== CHEATS ANDROID ====================
+      {
+        id: "painel-android",
+        platform: "android",
+        platformLabel: "ANDROID",
+        name: "Painel Android",
+        description: "Painel completo para Android com funções otimizadas para partidas ranqueadas.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "painel-android-external",
+        platform: "android",
+        platformLabel: "ANDROID",
+        name: "Painel Android External",
+        description: "Painel externo leve e discreto para dispositivos Android.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "proxy-menu-android",
+        platform: "android",
+        platformLabel: "ANDROID",
+        name: "Proxy Menu Android",
+        description: "Menu via proxy com ativação rápida e estabilidade nas partidas.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "remote-android-bypass",
+        platform: "android",
+        platformLabel: "ANDROID",
+        name: "Remote Android Bypass",
+        description: "Sistema bypass remoto para Android.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "aimbot-com-holograma",
+        platform: "android",
+        platformLabel: "ANDROID",
+        name: "Aimbot com Holograma",
+        description: "Combo Android unindo assistência de mira (Aimbot) e visão Holograma.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "holograma-android",
+        platform: "android",
+        platformLabel: "ANDROID",
+        name: "Holograma Android",
+        description: "Visualização de inimigos e posições no Android.",
+        plans: STANDARD_PLANS
+      },
+
+      // ==================== CHEATS iOS ====================
+      {
+        id: "painel-ios-rage",
+        platform: "ios",
+        platformLabel: "iOS",
+        name: "Painel iOS Rage",
+        description: "Painel para iPhone/iPad focado em máxima performance.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "painel-ios-safe",
+        platform: "ios",
+        platformLabel: "iOS",
+        name: "Painel iOS Safe",
+        description: "Configuração discreta para jogar no iOS.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "hs-ios-external",
+        platform: "ios",
+        platformLabel: "iOS",
+        name: "HS iOS External",
+        description: "Auxílio externo de precisão para iOS.",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "remote-ios-bypass",
+        platform: "ios",
+        platformLabel: "iOS",
+        name: "Remote iOS Bypass",
+        description: "Bypass remoto dedicado para dispositivos Apple (iPhone e iPad).",
+        plans: STANDARD_PLANS
+      },
+      {
+        id: "holograma-ios",
+        platform: "ios",
+        platformLabel: "iOS",
+        name: "Holograma iOS",
+        description: "Holograma ESP otimizado para sistema iOS.",
+        plans: STANDARD_PLANS
+      },
+
+      // ==================== PRODUTOS FREE FIRE ====================
+      {
+        id: "contas-guest",
+        platform: "ff",
+        platformLabel: "FREE FIRE",
+        name: "Contas Guest",
+        description: "Conta Guest pronta para uso imediato no Free Fire.",
+        plans: [{ id: "unit", label: "Unidade", price: 10.00 }]
+      },
+      {
+        id: "textura-skins",
+        platform: "ff",
+        platformLabel: "FREE FIRE",
+        name: "Textura Skins",
+        description: "Pacote visual de skins e roupas personalizadas para Free Fire.",
+        plans: [{ id: "acesso", label: "Acesso", price: 10.00 }]
+      },
+      {
+        id: "reset-key",
+        platform: "ff",
+        platformLabel: "FREE FIRE",
+        name: "Reset Key",
+        description: "Reset de HWID/ID para vincular sua key em outro aparelho.",
+        plans: [{ id: "1x", label: "1x Reset", price: 5.00 }]
+      }
+    ];
+
+    const selectedPlanIndex = {};
+    PRODUCTS.forEach(p => { selectedPlanIndex[p.id] = 0; });
+
+    let currentCategory = "todos";
+    let currentOrder = null;
+
+    function formatBRL(val) {
+      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog();
+    }
+
+    function selectCardPlan(productId, planIdx) {
+      selectedPlanIndex[productId] = planIdx;
+      renderCatalog();
+    }
+
+    function getPlatformBadgeHTML(platform) {
+      if (platform === "android") return `<span class="plat-badge plat-android">🤖 ANDROID</span>`;
+      if (platform === "ios") return `<span class="plat-badge plat-ios">🍎 iOS (iPhone)</span>`;
+      return `<span class="plat-badge plat-ff">🔥 FREE FIRE</span>`;
+    }
+
+    function buildProductCardHTML(p) {
+      const activeIdx = selectedPlanIndex[p.id] || 0;
+      const activePlan = p.plans[activeIdx];
+
+      const plansHTML = p.plans.length > 1
+        ? `<div class="plan-selector">
+            ${p.plans.map((plan, idx) => `
+              <button type="button" class="plan-btn ${idx === activeIdx ? "active" : ""}" onclick="selectCardPlan('${p.id}', ${idx})">
+                <span>${plan.label}</span>
+                <strong>${formatBRL(plan.price)}</strong>
+              </button>
+            `).join("")}
+          </div>`
+        : `<div style="margin-top:12px; font-size:12px; color:var(--neon-gold); font-weight:800;">Plano: ${activePlan.label}</div>`;
+
+      return `
+        <article class="card card-${p.platform}">
+          <div>
+            <div class="card-top">
+              ${getPlatformBadgeHTML(p.platform)}
+              <span class="stock-tag">● Disponível</span>
+            </div>
+            <h3>${p.name}</h3>
+            <p>${p.description}</p>
+            ${plansHTML}
+          </div>
+          <div class="card-footer">
+            <div class="price-box">
+              <small>${activePlan.label}</small>
+              <strong>${formatBRL(activePlan.price)}</strong>
+            </div>
+            <button class="buy-btn" onclick="openWhatsAppModal('${p.id}')">Comprar no Zap</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const container = document.getElementById("catalogContainer");
+
+      const sections = [
+        { key: "android", title: "🤖 Cheats Android | Free Fire" },
+        { key: "ios", title: "🍎 Cheats iOS | Free Fire" },
+        { key: "ff", title: "🔥 Produtos Free Fire" }
+      ];
+
+      let html = "";
+
+      sections.forEach(sec => {
+        if (currentCategory !== "todos" && currentCategory !== sec.key) return;
+
+        const items = PRODUCTS.filter(p =>
+          p.platform === sec.key &&
+          (p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query))
+        );
+
+        if (items.length === 0) return;
+
+        html += `
+          <section class="category-section">
+            <div class="section-header">
+              <h3 class="section-title">${sec.title}</h3>
+              <span class="section-count">${items.length} ${items.length === 1 ? "item" : "itens"}</span>
+            </div>
+            <div class="grid">
+              ${items.map(buildProductCardHTML).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      if (!html) {
+        html = `<p style="color:var(--muted); text-align:center; padding:40px 0;">Nenhum produto encontrado.</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function openWhatsAppModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const planIdx = selectedPlanIndex[product.id] || 0;
+      const plan = product.plans[planIdx];
+
+      currentOrder = {
+        productName: product.name,
+        platform: product.platform,
+        platformLabel: product.platformLabel,
+        planLabel: plan.label,
+        price: plan.price
+      };
+
+      const warnBox = document.getElementById("platformWarningBox");
+      if (product.platform === "android") {
+        warnBox.style.display = "block";
+        warnBox.innerHTML = "⚠️ <b>Atenção:</b> Produto exclusivo para celulares <b>ANDROID</b>.";
+      } else if (product.platform === "ios") {
+        warnBox.style.display = "block";
+        warnBox.innerHTML = "⚠️ <b>Atenção:</b> Produto exclusivo para <b>iOS (iPhone / iPad)</b>.";
+      } else {
+        warnBox.style.display = "none";
+      }
+
+      document.getElementById("selProductName").innerText = currentOrder.productName;
+      document.getElementById("selProductMeta").innerText = `${currentOrder.platformLabel} • ${currentOrder.planLabel}`;
+      document.getElementById("selProductPrice").innerText = formatBRL(currentOrder.price);
+
+      updateMessagePreview();
+      document.getElementById("whatsappModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function buildWhatsAppText() {
+      if (!currentOrder) return "";
+      const name = document.getElementById("custName").value.trim() || "Não informado";
+      const phone = document.getElementById("custPhone").value.trim() || "Não informado";
+
+      return [
+        "🔥 *NOVO PEDIDO - BOOYAH VIP STORE*",
+        "",
+        `• *Produto:* ${currentOrder.productName}`,
+        `• *Plataforma:* ${currentOrder.platformLabel}`,
+        `• *Plano:* ${currentOrder.planLabel}`,
+        `• *Valor:* ${formatBRL(currentOrder.price)}`,
+        `• *Nome/Nick:* ${name}`,
+        `• *WhatsApp:* ${phone}`,
+        "",
+        "Olá! Pode me enviar a chave Pix para pagamento?"
+      ].join("\n");
+    }
+
+    function updateMessagePreview() {
+      document.getElementById("waMessagePreview").innerText = buildWhatsAppText();
+    }
+
+    function sendOrderToWhatsApp() {
+      const phone = document.getElementById("custPhone").value.trim();
+      if (phone.length < 8) {
+        alert("Digite seu WhatsApp com DDD antes de continuar.");
+        return;
+      }
+
+      const encodedText = encodeURIComponent(buildWhatsAppText());
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("headerSupportLink").href =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Preciso de suporte na loja.")}`;
+
+    renderCatalog();
+  </script>
+</body>
+</html>
