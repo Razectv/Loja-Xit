@@ -15,6 +15,7 @@
       --neon-gold: #ffd000;
       --neon-cyan: #00f0ff;
       --neon-green: #00ff88;
+      --neon-red: #ff4757;
       --whatsapp: #25d366;
       --whatsapp-dark: #1ab354;
       --text: #f8fafc;
@@ -53,77 +54,130 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 8, 13, 0.90);
+      background: rgba(7, 8, 13, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 138, 0, 0.28);
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
-      padding: 13px 16px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--neon-orange), var(--neon-gold));
       color: #090a0f;
       font-weight: 900;
       display: grid;
       place-items: center;
-      font-size: 17px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 0 16px rgba(255, 138, 0, 0.55);
+      font-size: 14px;
+      box-shadow: 0 0 14px rgba(255, 138, 0, 0.5);
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-text h1 {
-      font-size: 16px;
+      font-size: 13.5px;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.3px;
       background: linear-gradient(90deg, #ffffff, var(--neon-gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 420px) {
+      .brand-text h1 {
+        font-size: 15.5px;
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+      header {
+        padding: 13px 16px;
+      }
     }
 
     .brand-text span {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--neon-green);
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: var(--neon-green);
       box-shadow: 0 0 8px var(--neon-green);
       display: inline-block;
     }
 
-    .header-btn {
-      background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      color: var(--whatsapp);
-      padding: 9px 13px;
-      border-radius: 10px;
-      font-size: 12px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .header-btn, .admin-btn {
+      padding: 7px 9px;
+      border-radius: 9px;
+      font-size: 11.5px;
       font-weight: 800;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: 0 0 14px rgba(37, 211, 102, 0.18);
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 420px) {
+      .header-btn, .admin-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        gap: 5px;
+      }
+    }
+
+    .header-btn {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: var(--whatsapp);
+    }
+
+    .admin-btn {
+      background: var(--surface-2);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      color: var(--neon-cyan);
     }
 
     .container {
@@ -289,6 +343,11 @@
       transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
     }
 
+    .card.is-offline {
+      opacity: 0.78;
+      border-color: rgba(255, 71, 87, 0.35);
+    }
+
     .card:hover {
       transform: translateY(-2px);
     }
@@ -313,6 +372,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .plat-badge {
@@ -328,27 +388,58 @@
       background: rgba(0, 255, 136, 0.12);
       color: var(--neon-green);
       border: 1px solid rgba(0, 255, 136, 0.38);
-      box-shadow: 0 0 10px rgba(0, 255, 136, 0.12);
     }
 
     .plat-ios {
       background: rgba(0, 240, 255, 0.12);
       color: var(--neon-cyan);
       border: 1px solid rgba(0, 240, 255, 0.38);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.12);
     }
 
     .plat-ff {
       background: rgba(255, 138, 0, 0.14);
       color: var(--neon-gold);
       border: 1px solid rgba(255, 138, 0, 0.42);
-      box-shadow: 0 0 10px rgba(255, 138, 0, 0.14);
     }
 
-    .stock-tag {
+    .status-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
+      font-weight: 800;
+    }
+
+    .online-pill {
       color: var(--neon-green);
-      font-weight: 700;
+      background: rgba(0, 255, 136, 0.12);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .offline-pill {
+      color: var(--neon-red);
+      background: rgba(255, 71, 87, 0.14);
+      border: 1px solid rgba(255, 71, 87, 0.38);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .stock-pill {
+      color: var(--neon-cyan);
+      background: rgba(0, 240, 255, 0.10);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .stock-empty {
+      color: var(--neon-red);
+      background: rgba(255, 71, 87, 0.12);
+      border: 1px solid rgba(255, 71, 87, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .card h3 {
@@ -438,18 +529,20 @@
       font-size: 12px;
       cursor: pointer;
       box-shadow: 0 0 16px rgba(37, 211, 102, 0.32);
-      transition: transform 0.12s, box-shadow 0.2s;
     }
 
-    .buy-btn:active {
-      transform: scale(0.96);
+    .buy-btn:disabled {
+      background: #273043;
+      color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
     }
 
-    /* Modal Checkout WhatsApp */
+    /* Modais */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 8, 0.85);
+      background: rgba(3, 4, 8, 0.86);
       backdrop-filter: blur(6px);
       z-index: 100;
       display: none;
@@ -473,7 +566,7 @@
       border: 1px solid rgba(255, 138, 0, 0.4);
       box-shadow: 0 0 35px rgba(255, 138, 0, 0.18);
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 22px 22px 0 0;
@@ -593,9 +686,102 @@
       box-shadow: 0 0 22px rgba(37, 211, 102, 0.38);
     }
 
-    .btn-whatsapp:active {
-      background: var(--whatsapp-dark);
-      transform: scale(0.98);
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold));
+      color: #08090d;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Painel Admin */
+    .admin-row {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-row-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stock-input-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stock-input-group label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stock-num {
+      width: 78px !important;
+      padding: 7px 9px !important;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .toggle-status-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-set-online {
+      background: rgba(0, 255, 136, 0.16);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+    }
+
+    .btn-set-offline {
+      background: rgba(255, 71, 87, 0.16);
+      color: var(--neon-red);
+      border: 1px solid rgba(255, 71, 87, 0.45);
+    }
+
+    .pin-error {
+      color: var(--neon-red);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    .sync-status {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -606,26 +792,29 @@
       <div class="brand-logo">FF</div>
       <div class="brand-text">
         <h1>BOOYAH VIP STORE</h1>
-        <span><i class="pulse-dot"></i> Online no WhatsApp</span>
+        <span><i class="pulse-dot"></i> <span id="dbSyncLabel">Sincronizando...</span></span>
       </div>
     </div>
-    <a id="headerSupportLink" href="#" target="_blank" class="header-btn">💬 Suporte</a>
+    <div class="header-actions">
+      <button class="admin-btn" id="openAdminBtn">🔐 Admin</button>
+      <a id="headerSupportLink" href="#" target="_blank" class="header-btn">💬 Zap</a>
+    </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <span class="hero-badge">🔥 LOJA OFICIAL • ENTREGA RÁPIDA</span>
+      <span class="hero-badge">🔥 LOJA OFICIAL • ESTOQUE & STATUS EM TEMPO REAL</span>
       <h2>Domine a partida com <span>Android, iOS & Free Fire</span></h2>
-      <p>Selecione sua plataforma, escolha o plano de <b>1 Dia (R$ 15)</b>, <b>7 Dias (R$ 30)</b> ou <b>30 Dias (R$ 50)</b> e envie seu pedido direto para o WhatsApp.</p>
+      <p>Confira a disponibilidade de keys e o status de cada produto antes de pedir no WhatsApp. Planos de <b>1 Dia (R$ 15)</b>, <b>7 Dias (R$ 30)</b> ou <b>30 Dias (R$ 50)</b>.</p>
     </section>
 
     <section class="controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar painel, holograma, proxy, bypass, guest..." oninput="renderCatalog()" />
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar painel, holograma, proxy, bypass, guest..." />
       <div class="tabs">
-        <button class="tab active" onclick="setCategory('todos', this)">⚡ Todos</button>
-        <button class="tab" onclick="setCategory('android', this)">🤖 Cheats Android</button>
-        <button class="tab" onclick="setCategory('ios', this)">🍎 Cheats iOS</button>
-        <button class="tab" onclick="setCategory('ff', this)">🔥 Produtos Free Fire</button>
+        <button class="tab active" data-cat="todos">⚡ Todos</button>
+        <button class="tab" data-cat="android">🤖 Cheats Android</button>
+        <button class="tab" data-cat="ios">🍎 Cheats iOS</button>
+        <button class="tab" data-cat="ff">🔥 Produtos Free Fire</button>
       </div>
     </section>
 
@@ -637,7 +826,7 @@
     <div class="modal">
       <div class="modal-header">
         <h3>📲 Finalizar Pedido no WhatsApp</h3>
-        <button class="close-btn" onclick="closeModal('whatsappModal')">✕</button>
+        <button class="close-btn" data-close="whatsappModal">✕</button>
       </div>
 
       <div id="platformWarningBox" class="alert-platform"></div>
@@ -652,12 +841,12 @@
 
       <div class="form-group">
         <label>Seu Nome ou Nick</label>
-        <input type="text" id="custName" class="form-control" placeholder="Ex: João / @nickff" oninput="updateMessagePreview()" />
+        <input type="text" id="custName" class="form-control" placeholder="Ex: João / @nickff" />
       </div>
 
       <div class="form-group">
         <label>Seu WhatsApp (com DDD)</label>
-        <input type="tel" inputmode="numeric" id="custPhone" class="form-control" placeholder="Ex: 65996674273" oninput="updateMessagePreview()" />
+        <input type="tel" inputmode="numeric" id="custPhone" class="form-control" placeholder="Ex: 65996674273" />
       </div>
 
       <label style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
@@ -665,15 +854,69 @@
       </label>
       <div class="preview-box" id="waMessagePreview"></div>
 
-      <button class="btn-whatsapp" onclick="sendOrderToWhatsApp()">
+      <button class="btn-whatsapp" id="sendWhatsAppBtn">
         🚀 Enviar Pedido e Receber Pix
       </button>
     </div>
   </div>
 
-  <script>
-    // Número do WhatsApp configurado (DDI 55 + DDD + número)
+  <!-- MODAL ADMIN (PIN + ESTOQUE DE KEYS + ONLINE/OFFLINE) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔐 Painel Administrativo</h3>
+        <button class="close-btn" data-close="adminModal">✕</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <div class="form-group">
+          <label>Digite a senha PIN do Administrador</label>
+          <input type="password" inputmode="numeric" id="adminPinInput" class="form-control" placeholder="••••••" maxlength="12" />
+        </div>
+        <button class="btn-primary" id="verifyPinBtn">Entrar no Painel</button>
+        <div class="pin-error" id="adminPinError"></div>
+      </div>
+
+      <div id="adminPanelContent" style="display:none;">
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px; line-height:1.4;">
+          Altere a quantidade de keys disponíveis e defina se cada produto está <b>ONLINE</b> ou <b>OFFLINE</b>. As alterações são salvas no Firebase para todos os visitantes.
+        </p>
+
+        <div id="adminProductsList"></div>
+
+        <button class="btn-primary" id="saveAdminBtn" style="margin-top:10px;">💾 Salvar no Firebase</button>
+        <div class="sync-status" id="adminSaveStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDocs,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     const WHATSAPP_NUMBER = "5565996674273";
+    const ADMIN_PIN = "260619";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4rUtYNR3gfZJtED8fbNTtKWgugM04y0Q",
+      authDomain: "loja-xit-72360.firebaseapp.com",
+      projectId: "loja-xit-72360",
+      storageBucket: "loja-xit-72360.firebasestorage.app",
+      messagingSenderId: "169655873023",
+      appId: "1:169655873023:web:df88657e5986d34cca8bca",
+      measurementId: "G-YCGMTLJ034"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const lojaCollection = collection(db, "loja");
 
     const STANDARD_PLANS = [
       { id: "1d", label: "1 Dia", price: 15.00 },
@@ -681,146 +924,38 @@
       { id: "30d", label: "30 Dias", price: 50.00 }
     ];
 
-    const PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       // ==================== CHEATS ANDROID ====================
-      {
-        id: "painel-android",
-        platform: "android",
-        platformLabel: "ANDROID",
-        name: "Painel Android",
-        description: "Painel completo para Android com funções otimizadas para partidas ranqueadas.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "painel-android-external",
-        platform: "android",
-        platformLabel: "ANDROID",
-        name: "Painel Android External",
-        description: "Painel externo leve e discreto para dispositivos Android.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "proxy-menu-android",
-        platform: "android",
-        platformLabel: "ANDROID",
-        name: "Proxy Menu Android",
-        description: "Menu via proxy com ativação rápida e estabilidade nas partidas.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "remote-android-bypass",
-        platform: "android",
-        platformLabel: "ANDROID",
-        name: "Remote Android Bypass",
-        description: "Sistema bypass remoto para Android.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "aimbot-com-holograma",
-        platform: "android",
-        platformLabel: "ANDROID",
-        name: "Aimbot com Holograma",
-        description: "Combo Android unindo assistência de mira (Aimbot) e visão Holograma.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "holograma-android",
-        platform: "android",
-        platformLabel: "ANDROID",
-        name: "Holograma Android",
-        description: "Visualização de inimigos e posições no Android.",
-        plans: STANDARD_PLANS
-      },
+      { order: 1, id: "painel-android", platform: "android", platformLabel: "ANDROID", name: "Painel Android", description: "Painel completo para Android com funções otimizadas para partidas ranqueadas.", plans: STANDARD_PLANS, keysStock: 25, online: true },
+      { order: 2, id: "painel-android-external", platform: "android", platformLabel: "ANDROID", name: "Painel Android External", description: "Painel externo leve e discreto para dispositivos Android.", plans: STANDARD_PLANS, keysStock: 18, online: true },
+      { order: 3, id: "proxy-menu-android", platform: "android", platformLabel: "ANDROID", name: "Proxy Menu Android", description: "Menu via proxy com ativação rápida e estabilidade nas partidas.", plans: STANDARD_PLANS, keysStock: 12, online: true },
+      { order: 4, id: "remote-android-bypass", platform: "android", platformLabel: "ANDROID", name: "Remote Android Bypass", description: "Sistema bypass remoto para Android.", plans: STANDARD_PLANS, keysStock: 10, online: true },
+      { order: 5, id: "aimbot-com-holograma", platform: "android", platformLabel: "ANDROID", name: "Aimbot com Holograma", description: "Combo Android unindo assistência de mira (Aimbot) e visão Holograma.", plans: STANDARD_PLANS, keysStock: 20, online: true },
+      { order: 6, id: "holograma-android", platform: "android", platformLabel: "ANDROID", name: "Holograma Android", description: "Visualização de inimigos e posições no Android.", plans: STANDARD_PLANS, keysStock: 30, online: true },
 
       // ==================== CHEATS iOS ====================
-      {
-        id: "painel-ios-rage",
-        platform: "ios",
-        platformLabel: "iOS",
-        name: "Painel iOS Rage",
-        description: "Painel para iPhone/iPad focado em máxima performance.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "painel-ios-safe",
-        platform: "ios",
-        platformLabel: "iOS",
-        name: "Painel iOS Safe",
-        description: "Configuração discreta para jogar no iOS.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "hs-ios-external",
-        platform: "ios",
-        platformLabel: "iOS",
-        name: "HS iOS External",
-        description: "Auxílio externo de precisão para iOS.",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "remote-ios-bypass",
-        platform: "ios",
-        platformLabel: "iOS",
-        name: "Remote iOS Bypass",
-        description: "Bypass remoto dedicado para dispositivos Apple (iPhone e iPad).",
-        plans: STANDARD_PLANS
-      },
-      {
-        id: "holograma-ios",
-        platform: "ios",
-        platformLabel: "iOS",
-        name: "Holograma iOS",
-        description: "Holograma ESP otimizado para sistema iOS.",
-        plans: STANDARD_PLANS
-      },
+      { order: 7, id: "painel-ios-rage", platform: "ios", platformLabel: "iOS", name: "Painel iOS Rage", description: "Painel para iPhone/iPad focado em máxima performance.", plans: STANDARD_PLANS, keysStock: 15, online: true },
+      { order: 8, id: "painel-ios-safe", platform: "ios", platformLabel: "iOS", name: "Painel iOS Safe", description: "Configuração discreta para jogar no iOS.", plans: STANDARD_PLANS, keysStock: 22, online: true },
+      { order: 9, id: "hs-ios-external", platform: "ios", platformLabel: "iOS", name: "HS iOS External", description: "Auxílio externo de precisão para iOS.", plans: STANDARD_PLANS, keysStock: 14, online: true },
+      { order: 10, id: "remote-ios-bypass", platform: "ios", platformLabel: "iOS", name: "Remote iOS Bypass", description: "Bypass remoto dedicado para dispositivos Apple (iPhone e iPad).", plans: STANDARD_PLANS, keysStock: 9, online: true },
+      { order: 11, id: "holograma-ios", platform: "ios", platformLabel: "iOS", name: "Holograma iOS", description: "Holograma ESP otimizado para sistema iOS.", plans: STANDARD_PLANS, keysStock: 16, online: true },
 
       // ==================== PRODUTOS FREE FIRE ====================
-      {
-        id: "contas-guest",
-        platform: "ff",
-        platformLabel: "FREE FIRE",
-        name: "Contas Guest",
-        description: "Conta Guest pronta para uso imediato no Free Fire.",
-        plans: [{ id: "unit", label: "Unidade", price: 10.00 }]
-      },
-      {
-        id: "textura-skins",
-        platform: "ff",
-        platformLabel: "FREE FIRE",
-        name: "Textura Skins",
-        description: "Pacote visual de skins e roupas personalizadas para Free Fire.",
-        plans: [{ id: "acesso", label: "Acesso", price: 10.00 }]
-      },
-      {
-        id: "reset-key",
-        platform: "ff",
-        platformLabel: "FREE FIRE",
-        name: "Reset Key",
-        description: "Reset de HWID/ID para vincular sua key em outro aparelho.",
-        plans: [{ id: "1x", label: "1x Reset", price: 5.00 }]
-      }
+      { order: 12, id: "contas-guest", platform: "ff", platformLabel: "FREE FIRE", name: "Contas Guest", description: "Conta Guest pronta para uso imediato no Free Fire.", plans: [{ id: "unit", label: "Unidade", price: 15.00 }], keysStock: 40, online: true },
+      { order: 13, id: "textura-skins", platform: "ff", platformLabel: "FREE FIRE", name: "Textura Skins", description: "Pacote visual de skins e roupas personalizadas para Free Fire.", plans: [{ id: "acesso", label: "Acesso", price: 15.00 }], keysStock: 50, online: true },
+      { order: 14, id: "reset-key", platform: "ff", platformLabel: "FREE FIRE", name: "Reset Key", description: "Reset de HWID/ID para vincular sua key em outro aparelho.", plans: [{ id: "1x", label: "1x Reset", price: 15.00 }], keysStock: 35, online: true }
     ];
 
+    let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
     const selectedPlanIndex = {};
     PRODUCTS.forEach(p => { selectedPlanIndex[p.id] = 0; });
 
     let currentCategory = "todos";
     let currentOrder = null;
+    let adminDraft = [];
 
     function formatBRL(val) {
-      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      btn.classList.add("active");
-      renderCatalog();
-    }
-
-    function selectCardPlan(productId, planIdx) {
-      selectedPlanIndex[productId] = planIdx;
-      renderCatalog();
+      return Number(val).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
     function getPlatformBadgeHTML(platform) {
@@ -831,12 +966,23 @@
 
     function buildProductCardHTML(p) {
       const activeIdx = selectedPlanIndex[p.id] || 0;
-      const activePlan = p.plans[activeIdx];
+      const activePlan = (p.plans && p.plans[activeIdx]) || (p.plans && p.plans[0]) || { label: "Plano", price: 15.00 };
+      const stock = Number(p.keysStock ?? 0);
+      const isOnline = Boolean(p.online);
+      const canBuy = isOnline && stock > 0;
 
-      const plansHTML = p.plans.length > 1
+      const statusBadge = isOnline
+        ? `<span class="online-pill">● ONLINE</span>`
+        : `<span class="offline-pill">● OFFLINE</span>`;
+
+      const stockBadge = stock > 0
+        ? `<span class="stock-pill">${stock} keys</span>`
+        : `<span class="stock-empty">0 keys</span>`;
+
+      const plansHTML = (p.plans && p.plans.length > 1)
         ? `<div class="plan-selector">
             ${p.plans.map((plan, idx) => `
-              <button type="button" class="plan-btn ${idx === activeIdx ? "active" : ""}" onclick="selectCardPlan('${p.id}', ${idx})">
+              <button type="button" class="plan-btn ${idx === activeIdx ? "active" : ""}" data-plan-prod="${p.id}" data-plan-idx="${idx}">
                 <span>${plan.label}</span>
                 <strong>${formatBRL(plan.price)}</strong>
               </button>
@@ -844,23 +990,35 @@
           </div>`
         : `<div style="margin-top:12px; font-size:12px; color:var(--neon-gold); font-weight:800;">Plano: ${activePlan.label}</div>`;
 
+      const offlineNotice = !isOnline
+        ? `<div style="margin-top:10px; font-size:11px; color:var(--neon-red); font-weight:700;">⚠️ Indisponível / Offline no momento</div>`
+        : stock === 0
+          ? `<div style="margin-top:10px; font-size:11px; color:var(--neon-red); font-weight:700;">⚠️ Sem keys disponíveis no estoque</div>`
+          : "";
+
       return `
-        <article class="card card-${p.platform}">
+        <article class="card card-${p.platform} ${!canBuy ? "is-offline" : ""}">
           <div>
             <div class="card-top">
               ${getPlatformBadgeHTML(p.platform)}
-              <span class="stock-tag">● Disponível</span>
+              <div class="status-badges">
+                ${statusBadge}
+                ${stockBadge}
+              </div>
             </div>
             <h3>${p.name}</h3>
             <p>${p.description}</p>
             ${plansHTML}
+            ${offlineNotice}
           </div>
           <div class="card-footer">
             <div class="price-box">
               <small>${activePlan.label}</small>
               <strong>${formatBRL(activePlan.price)}</strong>
             </div>
-            <button class="buy-btn" onclick="openWhatsAppModal('${p.id}')">Comprar no Zap</button>
+            <button class="buy-btn" ${!canBuy ? "disabled" : ""} data-buy-id="${p.id}">
+              ${!isOnline ? "Offline" : stock === 0 ? "Esgotado" : "Comprar no Zap"}
+            </button>
           </div>
         </article>
       `;
@@ -906,14 +1064,27 @@
       }
 
       container.innerHTML = html;
+
+      container.querySelectorAll("[data-plan-prod]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedPlanIndex[btn.dataset.planProd] = Number(btn.dataset.planIdx);
+          renderCatalog();
+        });
+      });
+
+      container.querySelectorAll("[data-buy-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openWhatsAppModal(btn.dataset.buyId);
+        });
+      });
     }
 
     function openWhatsAppModal(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
+      if (!product || !product.online || Number(product.keysStock ?? 0) <= 0) return;
 
       const planIdx = selectedPlanIndex[product.id] || 0;
-      const plan = product.plans[planIdx];
+      const plan = (product.plans && product.plans[planIdx]) || (product.plans && product.plans[0]) || { label: "Plano", price: 15.00 };
 
       currentOrder = {
         productName: product.name,
@@ -975,16 +1146,178 @@
         alert("Digite seu WhatsApp com DDD antes de continuar.");
         return;
       }
-
       const encodedText = encodeURIComponent(buildWhatsAppText());
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
       window.open(url, "_blank");
     }
 
+    // ==================== ADMIN (PIN 260619 + FIRESTORE) ====================
+    function openAdminModal() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinError").innerText = "";
+      document.getElementById("adminSaveStatus").innerText = "";
+      document.getElementById("adminLoginBox").style.display = "block";
+      document.getElementById("adminPanelContent").style.display = "none";
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function verifyAdminPin() {
+      const typedPin = document.getElementById("adminPinInput").value.trim();
+      const errBox = document.getElementById("adminPinError");
+
+      if (typedPin !== ADMIN_PIN) {
+        errBox.innerText = "PIN incorreto. Tente novamente.";
+        return;
+      }
+
+      errBox.innerText = "";
+      adminDraft = JSON.parse(JSON.stringify(PRODUCTS));
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminPanelContent").style.display = "block";
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const listEl = document.getElementById("adminProductsList");
+      listEl.innerHTML = adminDraft.map((p, idx) => `
+        <div class="admin-row">
+          <div class="admin-row-top">
+            <div>
+              <strong style="font-size:14px;">${p.name}</strong>
+              <small style="display:block; font-size:11px; color:var(--muted);">${p.platformLabel}</small>
+            </div>
+            <span class="${p.online ? "online-pill" : "offline-pill"}">
+              ${p.online ? "ONLINE" : "OFFLINE"}
+            </span>
+          </div>
+          <div class="admin-row-controls">
+            <div class="stock-input-group">
+              <label for="stock_${idx}">Keys disp.:</label>
+              <input
+                type="number"
+                inputmode="numeric"
+                min="0"
+                id="stock_${idx}"
+                class="form-control stock-num"
+                value="${Number(p.keysStock ?? 0)}"
+              />
+            </div>
+            <button
+              type="button"
+              class="toggle-status-btn ${p.online ? "btn-set-offline" : "btn-set-online"}"
+              data-toggle-idx="${idx}"
+            >
+              ${p.online ? "Colocar OFFLINE" : "Colocar ONLINE"}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("[data-toggle-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.toggleIdx);
+          adminDraft[i].online = !adminDraft[i].online;
+          renderAdminProducts();
+        });
+      });
+    }
+
+    async function saveAdminChanges() {
+      const saveBtn = document.getElementById("saveAdminBtn");
+      const statusEl = document.getElementById("adminSaveStatus");
+      saveBtn.disabled = true;
+      statusEl.innerText = "Salvando no Firestore...";
+
+      try {
+        for (let idx = 0; idx < adminDraft.length; idx++) {
+          const item = adminDraft[idx];
+          const input = document.getElementById(`stock_${idx}`);
+          const parsed = input ? parseInt(input.value, 10) : Number(item.keysStock ?? 0);
+          item.keysStock = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+
+          await setDoc(doc(db, "loja", item.id), item, { merge: true });
+        }
+
+        statusEl.style.color = "var(--neon-green)";
+        statusEl.innerText = "✓ Atualizado no Firebase para todos os usuários!";
+        setTimeout(() => closeModal("adminModal"), 700);
+      } catch (err) {
+        statusEl.style.color = "var(--neon-red)";
+        statusEl.innerText = "Erro ao salvar no Firebase: " + err.message;
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    async function seedDefaultProductsIfEmpty() {
+      const snap = await getDocs(lojaCollection);
+      if (snap.empty) {
+        for (const prod of DEFAULT_PRODUCTS) {
+          await setDoc(doc(db, "loja", prod.id), prod);
+        }
+      }
+    }
+
+    function startRealtimeSync() {
+      const syncLabel = document.getElementById("dbSyncLabel");
+      onSnapshot(
+        lojaCollection,
+        (snapshot) => {
+          if (snapshot.empty) {
+            renderCatalog();
+            syncLabel.innerText = "Online • Banco vazio";
+            return;
+          }
+
+          const fromDb = [];
+          snapshot.forEach((docSnap) => {
+            fromDb.push({ id: docSnap.id, ...docSnap.data() });
+          });
+
+          fromDb.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+          PRODUCTS = fromDb;
+          PRODUCTS.forEach(p => {
+            if (selectedPlanIndex[p.id] === undefined) selectedPlanIndex[p.id] = 0;
+          });
+
+          renderCatalog();
+          syncLabel.innerText = "Online • Tempo real";
+        },
+        (error) => {
+          console.error("Erro Firestore:", error);
+          syncLabel.innerText = "Modo local (verifique Firestore)";
+          renderCatalog();
+        }
+      );
+    }
+
+    // Eventos da interface
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentCategory = tab.dataset.cat;
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+    document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
+    document.getElementById("verifyPinBtn").addEventListener("click", verifyAdminPin);
+    document.getElementById("saveAdminBtn").addEventListener("click", saveAdminChanges);
+    document.getElementById("custName").addEventListener("input", updateMessagePreview);
+    document.getElementById("custPhone").addEventListener("input", updateMessagePreview);
+    document.getElementById("sendWhatsAppBtn").addEventListener("click", sendOrderToWhatsApp);
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
     document.getElementById("headerSupportLink").href =
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Preciso de suporte na loja.")}`;
 
     renderCatalog();
+    seedDefaultProductsIfEmpty().then(startRealtimeSync).catch(startRealtimeSync);
   </script>
 </body>
 </html>
