@@ -306,11 +306,30 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 13px;
+      position: relative;
+    }
+
+    .card.is-promo {
+      border-color: rgba(255, 208, 0, 0.65);
+      box-shadow: 0 0 20px rgba(255, 138, 0, 0.16);
     }
 
     .card.is-offline {
       opacity: 0.78;
       border-color: rgba(255, 71, 87, 0.35);
+      box-shadow: none;
+    }
+
+    .promo-tag-card {
+      display: inline-block;
+      margin-top: 8px;
+      background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold));
+      color: #08090d;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
     }
 
     .card-top {
@@ -353,7 +372,9 @@
 
     .card-footer { border-top: 1px solid var(--border); padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .price-box small { display: block; font-size: 11px; color: var(--muted); }
+    .price-box .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-right: 4px; font-weight: 600; }
     .price-box strong { font-size: 20px; font-weight: 900; color: #ffffff; }
+    .price-box strong.promo-price { color: var(--neon-gold); }
 
     .buy-btn {
       background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
@@ -407,20 +428,137 @@
     .form-group { margin-bottom: 13px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     .form-control { width: 100%; background: #080a10; border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 10px; outline: none; }
+    textarea.form-control { resize: vertical; min-height: 82px; line-height: 1.4; }
     .preview-box { background: #080a10; border: 1px dashed rgba(37, 211, 102, 0.45); border-radius: 12px; padding: 12px; margin-bottom: 15px; font-size: 12px; color: #cbd5e1; white-space: pre-line; line-height: 1.48; }
     .btn-whatsapp { width: 100%; padding: 15px; border-radius: 12px; border: none; background: linear-gradient(90deg, var(--whatsapp), #1ee86c); color: #031409; font-weight: 900; font-size: 14px; cursor: pointer; }
     .btn-primary { width: 100%; padding: 13px; border-radius: 11px; border: none; background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold)); color: #08090d; font-weight: 900; font-size: 14px; cursor: pointer; }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    /* Pop-up flutuante central exclusivo para ANÚNCIOS ESPECIAIS */
+    .promo-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 8, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .promo-backdrop.open { display: flex; }
+
+    .promo-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(160deg, #161b29 0%, #0a0d15 65%, #0c1f29 100%);
+      border: 1.5px solid var(--neon-cyan);
+      box-shadow: 0 0 38px rgba(0, 240, 255, 0.25), 0 18px 50px rgba(0, 0, 0, 0.8);
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      animation: promoPop 0.25s ease-out;
+    }
+
+    @keyframes promoPop {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .promo-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--neon-cyan), #38bdf8);
+      color: #061018;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+    }
+
+    .promo-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .promo-message {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .promo-cta {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
+      color: #031409;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.35);
+    }
+
+    /* Admin Anúncio Box */
+    .admin-section-box {
+      background: #080a10;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .admin-section-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .admin-row { background: #080a10; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
     .admin-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .admin-row-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .admin-promo-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
     .stock-input-group { display: flex; align-items: center; gap: 6px; }
     .stock-input-group label { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .stock-num { width: 78px !important; padding: 7px 9px !important; text-align: center; font-weight: 800; }
-    .toggle-status-btn { padding: 8px 12px; border-radius: 9px; font-size: 11px; font-weight: 900; cursor: pointer; border: none; }
+    .stock-num { width: 74px !important; padding: 7px 8px !important; text-align: center; font-weight: 800; }
+    .toggle-status-btn { padding: 8px 11px; border-radius: 9px; font-size: 11px; font-weight: 900; cursor: pointer; border: none; }
     .btn-set-online { background: rgba(0, 255, 136, 0.16); color: var(--neon-green); border: 1px solid rgba(0, 255, 136, 0.45); }
     .btn-set-offline { background: rgba(255, 71, 87, 0.16); color: var(--neon-red); border: 1px solid rgba(255, 71, 87, 0.45); }
+    .btn-promo-on { background: rgba(255, 208, 0, 0.18); color: var(--neon-gold); border: 1px solid rgba(255, 208, 0, 0.55); }
+    .btn-promo-off { background: rgba(148, 163, 184, 0.12); color: var(--muted); border: 1px solid var(--border); }
     .pin-error { color: var(--neon-red); font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; }
     .sync-status { font-size: 11px; color: var(--muted); margin-top: 6px; }
   </style>
@@ -452,6 +590,7 @@
       <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar painel, holograma, proxy, bypass, guest..." />
       <div class="tabs">
         <button class="tab active" data-cat="todos">⚡ Todos</button>
+        <button class="tab" data-cat="promos">🔥 Promoções</button>
         <button class="tab" data-cat="android">🤖 Cheats Android</button>
         <button class="tab" data-cat="ios">🍎 Cheats iOS</button>
         <button class="tab" data-cat="ff">🔥 Produtos Free Fire</button>
@@ -461,6 +600,18 @@
     <div id="catalogContainer"></div>
   </main>
 
+  <!-- POP-UP FLUTUANTE EXCLUSIVO PARA ANÚNCIOS ESPECIAIS (ex: Teste Grátis) -->
+  <div class="promo-backdrop" id="promoModal">
+    <div class="promo-card">
+      <button class="promo-close" id="closePromoBtn" aria-label="Fechar anúncio">✕</button>
+      <span class="promo-badge" id="promoBadgeDisplay">TESTE GRATUITO</span>
+      <h2 class="promo-title" id="promoTitleDisplay">Anúncio Especial</h2>
+      <p class="promo-message" id="promoMessageDisplay">Detalhes do anúncio</p>
+      <a href="#" target="_blank" class="promo-cta" id="promoCtaBtn">Conferir Agora</a>
+    </div>
+  </div>
+
+  <!-- MODAL WHATSAPP CHECKOUT -->
   <div class="modal-backdrop" id="whatsappModal">
     <div class="modal">
       <div class="modal-header">
@@ -491,6 +642,7 @@
     </div>
   </div>
 
+  <!-- MODAL ADMIN -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <div class="modal-header">
@@ -505,12 +657,47 @@
         <button class="btn-primary" id="verifyPinBtn">Entrar no Painel</button>
         <div class="pin-error" id="adminPinError"></div>
       </div>
+
       <div id="adminPanelContent" style="display:none;">
-        <p style="font-size:12px; color:var(--muted); margin-bottom:14px; line-height:1.4;">
-          Altere a quantidade de keys disponíveis e defina se cada produto está <b>ONLINE</b> ou <b>OFFLINE</b>.
+        <!-- SEÇÃO 1: ANÚNCIOS ESPECIAIS (POP-UP FLUTUANTE) -->
+        <div class="admin-section-box">
+          <div class="admin-section-title">
+            <span>📢 Anúncio Especial (Pop-up)</span>
+            <button type="button" class="toggle-status-btn btn-set-offline" id="togglePromoActiveBtn">DESATIVADO</button>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin-bottom:10px; line-height:1.35;">
+            Use apenas para avisos especiais como <b>testes gratuitos</b>, drop free ou novidades. Aparece flutuando ao entrar na loja.
+          </p>
+          <div class="form-group">
+            <label>Selo (ex: TESTE GRÁTIS, AVISO, DROP FREE)</label>
+            <input type="text" id="promoBadgeInput" class="form-control" placeholder="TESTE GRÁTIS" />
+          </div>
+          <div class="form-group">
+            <label>Título do anúncio</label>
+            <input type="text" id="promoTitleInput" class="form-control" placeholder="Ex: Teste Gratuito Liberado!" />
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea id="promoMessageInput" class="form-control" placeholder="Explique como pegar o teste grátis ou o aviso especial..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Texto do botão</label>
+            <input type="text" id="promoBtnTextInput" class="form-control" placeholder="Ex: Garantir Teste no Zap" />
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>Link do botão (opcional — deixe vazio só para fechar)</label>
+            <input type="url" id="promoBtnLinkInput" class="form-control" placeholder="Ex: https://wa.me/5565996674273" />
+          </div>
+          <button type="button" class="btn-primary" id="savePromoBtn">💾 Salvar Anúncio Especial</button>
+          <div class="sync-status" id="promoSaveStatus"></div>
+        </div>
+
+        <!-- SEÇÃO 2: ESTOQUE, STATUS & PROMOÇÕES DOS PRODUTOS -->
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.4;">
+          Controle estoque, status (<b>ONLINE/OFFLINE</b>) e <b>Promoções</b> de cada produto (com desconto em % aplicado direto no card):
         </p>
         <div id="adminProductsList"></div>
-        <button class="btn-primary" id="saveAdminBtn" style="margin-top:10px;">💾 Salvar no Firebase</button>
+        <button class="btn-primary" id="saveAdminBtn" style="margin-top:10px;">💾 Salvar Produtos no Firebase</button>
         <div class="sync-status" id="adminSaveStatus"></div>
       </div>
     </div>
@@ -523,7 +710,6 @@
     const WHATSAPP_NUMBER = "5565996674273";
     const ADMIN_PIN = "260619";
 
-    // Cole abaixo a URL exata do seu Realtime Database (aparece no topo da aba "Dados" no Firebase)
     const firebaseConfig = {
       apiKey: "AIzaSyD4rUtYNR3gfZJtED8fbNTtKWgugM04y0Q",
       authDomain: "loja-xit-72360.firebaseapp.com",
@@ -538,6 +724,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const lojaRef = ref(db, "loja");
+    const anuncioRef = ref(db, "anuncio");
 
     const STANDARD_PLANS = [
       { id: "1d", label: "1 Dia", price: 15.00 },
@@ -546,25 +733,38 @@
     ];
 
     const DEFAULT_PRODUCTS = {
-      "painel-android": { order: 1, id: "painel-android", platform: "android", platformLabel: "ANDROID", name: "Painel Android", description: "Painel completo para Android com funções otimizadas para partidas ranqueadas.", plans: STANDARD_PLANS, keysStock: 25, online: true },
-      "painel-android-external": { order: 2, id: "painel-android-external", platform: "android", platformLabel: "ANDROID", name: "Painel Android External", description: "Painel externo leve e discreto para dispositivos Android.", plans: STANDARD_PLANS, keysStock: 18, online: true },
-      "proxy-menu-android": { order: 3, id: "proxy-menu-android", platform: "android", platformLabel: "ANDROID", name: "Proxy Menu Android", description: "Menu via proxy com ativação rápida e estabilidade nas partidas.", plans: STANDARD_PLANS, keysStock: 12, online: true },
-      "remote-android-bypass": { order: 4, id: "remote-android-bypass", platform: "android", platformLabel: "ANDROID", name: "Remote Android Bypass", description: "Sistema bypass remoto para Android.", plans: STANDARD_PLANS, keysStock: 10, online: true },
-      "aimbot-com-holograma": { order: 5, id: "aimbot-com-holograma", platform: "android", platformLabel: "ANDROID", name: "Aimbot com Holograma", description: "Combo Android unindo assistência de mira (Aimbot) e visão Holograma.", plans: STANDARD_PLANS, keysStock: 20, online: true },
-      "holograma-android": { order: 6, id: "holograma-android", platform: "android", platformLabel: "ANDROID", name: "Holograma Android", description: "Visualização de inimigos e posições no Android.", plans: STANDARD_PLANS, keysStock: 30, online: true },
+      "painel-android": { order: 1, id: "painel-android", platform: "android", platformLabel: "ANDROID", name: "Painel Android", description: "Painel completo para Android com funções otimizadas para partidas ranqueadas.", plans: STANDARD_PLANS, keysStock: 25, online: true, promoActive: false, promoDiscount: 0 },
+      "painel-android-external": { order: 2, id: "painel-android-external", platform: "android", platformLabel: "ANDROID", name: "Painel Android External", description: "Painel externo leve e discreto para dispositivos Android.", plans: STANDARD_PLANS, keysStock: 18, online: true, promoActive: false, promoDiscount: 0 },
+      "proxy-menu-android": { order: 3, id: "proxy-menu-android", platform: "android", platformLabel: "ANDROID", name: "Proxy Menu Android", description: "Menu via proxy com ativação rápida e estabilidade nas partidas.", plans: STANDARD_PLANS, keysStock: 12, online: true, promoActive: false, promoDiscount: 0 },
+      "remote-android-bypass": { order: 4, id: "remote-android-bypass", platform: "android", platformLabel: "ANDROID", name: "Remote Android Bypass", description: "Sistema bypass remoto para Android.", plans: STANDARD_PLANS, keysStock: 10, online: true, promoActive: false, promoDiscount: 0 },
+      "aimbot-com-holograma": { order: 5, id: "aimbot-com-holograma", platform: "android", platformLabel: "ANDROID", name: "Aimbot com Holograma", description: "Combo Android unindo assistência de mira (Aimbot) e visão Holograma.", plans: STANDARD_PLANS, keysStock: 20, online: true, promoActive: false, promoDiscount: 0 },
+      "holograma-android": { order: 6, id: "holograma-android", platform: "android", platformLabel: "ANDROID", name: "Holograma Android", description: "Visualização de inimigos e posições no Android.", plans: STANDARD_PLANS, keysStock: 30, online: true, promoActive: false, promoDiscount: 0 },
 
-      "painel-ios-rage": { order: 7, id: "painel-ios-rage", platform: "ios", platformLabel: "iOS", name: "Painel iOS Rage", description: "Painel para iPhone/iPad focado em máxima performance.", plans: STANDARD_PLANS, keysStock: 15, online: true },
-      "painel-ios-safe": { order: 8, id: "painel-ios-safe", platform: "ios", platformLabel: "iOS", name: "Painel iOS Safe", description: "Configuração discreta para jogar no iOS.", plans: STANDARD_PLANS, keysStock: 22, online: true },
-      "hs-ios-external": { order: 9, id: "hs-ios-external", platform: "ios", platformLabel: "iOS", name: "HS iOS External", description: "Auxílio externo de precisão para iOS.", plans: STANDARD_PLANS, keysStock: 14, online: true },
-      "remote-ios-bypass": { order: 10, id: "remote-ios-bypass", platform: "ios", platformLabel: "iOS", name: "Remote iOS Bypass", description: "Bypass remoto dedicado para dispositivos Apple (iPhone e iPad).", plans: STANDARD_PLANS, keysStock: 9, online: true },
-      "holograma-ios": { order: 11, id: "holograma-ios", platform: "ios", platformLabel: "iOS", name: "Holograma iOS", description: "Holograma ESP otimizado para sistema iOS.", plans: STANDARD_PLANS, keysStock: 16, online: true },
+      "painel-ios-rage": { order: 7, id: "painel-ios-rage", platform: "ios", platformLabel: "iOS", name: "Painel iOS Rage", description: "Painel para iPhone/iPad focado em máxima performance.", plans: STANDARD_PLANS, keysStock: 15, online: true, promoActive: false, promoDiscount: 0 },
+      "painel-ios-safe": { order: 8, id: "painel-ios-safe", platform: "ios", platformLabel: "iOS", name: "Painel iOS Safe", description: "Configuração discreta para jogar no iOS.", plans: STANDARD_PLANS, keysStock: 22, online: true, promoActive: false, promoDiscount: 0 },
+      "hs-ios-external": { order: 9, id: "hs-ios-external", platform: "ios", platformLabel: "iOS", name: "HS iOS External", description: "Auxílio externo de precisão para iOS.", plans: STANDARD_PLANS, keysStock: 14, online: true, promoActive: false, promoDiscount: 0 },
+      "remote-ios-bypass": { order: 10, id: "remote-ios-bypass", platform: "ios", platformLabel: "iOS", name: "Remote iOS Bypass", description: "Bypass remoto dedicado para dispositivos Apple (iPhone e iPad).", plans: STANDARD_PLANS, keysStock: 9, online: true, promoActive: false, promoDiscount: 0 },
+      "holograma-ios": { order: 11, id: "holograma-ios", platform: "ios", platformLabel: "iOS", name: "Holograma iOS", description: "Holograma ESP otimizado para sistema iOS.", plans: STANDARD_PLANS, keysStock: 16, online: true, promoActive: false, promoDiscount: 0 },
 
-      "contas-guest": { order: 12, id: "contas-guest", platform: "ff", platformLabel: "FREE FIRE", name: "Contas Guest", description: "Conta Guest pronta para uso imediato no Free Fire.", plans: [{ id: "unit", label: "Unidade", price: 15.00 }], keysStock: 40, online: true },
-      "textura-skins": { order: 13, id: "textura-skins", platform: "ff", platformLabel: "FREE FIRE", name: "Textura Skins", description: "Pacote visual de skins e roupas personalizadas para Free Fire.", plans: [{ id: "acesso", label: "Acesso", price: 15.00 }], keysStock: 50, online: true },
-      "reset-key": { order: 14, id: "reset-key", platform: "ff", platformLabel: "FREE FIRE", name: "Reset Key", description: "Reset de HWID/ID para vincular sua key em outro aparelho.", plans: [{ id: "1x", label: "1x Reset", price: 15.00 }], keysStock: 35, online: true }
+      "contas-guest": { order: 12, id: "contas-guest", platform: "ff", platformLabel: "FREE FIRE", name: "Contas Guest", description: "Conta Guest pronta para uso imediato no Free Fire.", plans: [{ id: "unit", label: "Unidade", price: 15.00 }], keysStock: 40, online: true, promoActive: false, promoDiscount: 0 },
+      "textura-skins": { order: 13, id: "textura-skins", platform: "ff", platformLabel: "FREE FIRE", name: "Textura Skins", description: "Pacote visual de skins e roupas personalizadas para Free Fire.", plans: [{ id: "acesso", label: "Acesso", price: 15.00 }], keysStock: 50, online: true, promoActive: false, promoDiscount: 0 },
+      "reset-key": { order: 14, id: "reset-key", platform: "ff", platformLabel: "FREE FIRE", name: "Reset Key", description: "Reset de HWID/ID para vincular sua key em outro aparelho.", plans: [{ id: "1x", label: "1x Reset", price: 15.00 }], keysStock: 35, online: true, promoActive: false, promoDiscount: 0 }
+    };
+
+    const DEFAULT_PROMO = {
+      active: false,
+      badge: "TESTE GRÁTIS",
+      title: "",
+      message: "",
+      btnText: "Conferir Agora",
+      btnLink: ""
     };
 
     let PRODUCTS = Object.values(JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
+    let CURRENT_PROMO = { ...DEFAULT_PROMO };
+    let promoDraftActive = false;
+    let promoAlreadyShown = false;
+
     const selectedPlanIndex = {};
     PRODUCTS.forEach(p => { selectedPlanIndex[p.id] = 0; });
 
@@ -574,6 +774,14 @@
 
     function formatBRL(val) {
       return Number(val).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function getDiscountedPrice(originalPrice, product) {
+      const discount = Number(product.promoDiscount || 0);
+      if (product.promoActive && discount > 0 && discount < 100) {
+        return Number((originalPrice * (1 - discount / 100)).toFixed(2));
+      }
+      return Number(originalPrice);
     }
 
     function getPlatformBadgeHTML(platform) {
@@ -588,6 +796,8 @@
       const stock = Number(p.keysStock ?? 0);
       const isOnline = Boolean(p.online);
       const canBuy = isOnline && stock > 0;
+      const isPromo = Boolean(p.promoActive) && Number(p.promoDiscount || 0) > 0;
+      const finalPrice = getDiscountedPrice(activePlan.price, p);
 
       const statusBadge = isOnline
         ? `<span class="online-pill">● ONLINE</span>`
@@ -597,12 +807,16 @@
         ? `<span class="stock-pill">${stock} keys</span>`
         : `<span class="stock-empty">0 keys</span>`;
 
+      const promoBadgeHTML = isPromo
+        ? `<span class="promo-tag-card">🔥 PROMOÇÃO • -${Number(p.promoDiscount)}% OFF</span>`
+        : "";
+
       const plansHTML = (p.plans && p.plans.length > 1)
         ? `<div class="plan-selector">
             ${p.plans.map((plan, idx) => `
               <button type="button" class="plan-btn ${idx === activeIdx ? "active" : ""}" data-plan-prod="${p.id}" data-plan-idx="${idx}">
                 <span>${plan.label}</span>
-                <strong>${formatBRL(plan.price)}</strong>
+                <strong>${formatBRL(getDiscountedPrice(plan.price, p))}</strong>
               </button>
             `).join("")}
           </div>`
@@ -614,8 +828,12 @@
           ? `<div style="margin-top:10px; font-size:11px; color:var(--neon-red); font-weight:700;">⚠️ Sem keys disponíveis no estoque</div>`
           : "";
 
+      const priceDisplay = isPromo
+        ? `<span class="old-price">${formatBRL(activePlan.price)}</span><strong class="promo-price">${formatBRL(finalPrice)}</strong>`
+        : `<strong>${formatBRL(activePlan.price)}</strong>`;
+
       return `
-        <article class="card card-${p.platform} ${!canBuy ? "is-offline" : ""}">
+        <article class="card card-${p.platform} ${isPromo && canBuy ? "is-promo" : ""} ${!canBuy ? "is-offline" : ""}">
           <div>
             <div class="card-top">
               ${getPlatformBadgeHTML(p.platform)}
@@ -624,6 +842,7 @@
                 ${stockBadge}
               </div>
             </div>
+            ${promoBadgeHTML}
             <h3>${p.name}</h3>
             <p>${p.description}</p>
             ${plansHTML}
@@ -632,7 +851,7 @@
           <div class="card-footer">
             <div class="price-box">
               <small>${activePlan.label}</small>
-              <strong>${formatBRL(activePlan.price)}</strong>
+              ${priceDisplay}
             </div>
             <button class="buy-btn" ${!canBuy ? "disabled" : ""} data-buy-id="${p.id}">
               ${!isOnline ? "Offline" : stock === 0 ? "Esgotado" : "Comprar no Zap"}
@@ -646,36 +865,60 @@
       const query = document.getElementById("searchInput").value.toLowerCase().trim();
       const container = document.getElementById("catalogContainer");
 
-      const sections = [
-        { key: "android", title: "🤖 Cheats Android | Free Fire" },
-        { key: "ios", title: "🍎 Cheats iOS | Free Fire" },
-        { key: "ff", title: "🔥 Produtos Free Fire" }
-      ];
-
       let html = "";
 
-      sections.forEach(sec => {
-        if (currentCategory !== "todos" && currentCategory !== sec.key) return;
-
-        const items = PRODUCTS.filter(p =>
-          p.platform === sec.key &&
+      if (currentCategory === "promos") {
+        const promoItems = PRODUCTS.filter(p =>
+          Boolean(p.promoActive) &&
+          Number(p.promoDiscount || 0) > 0 &&
           (p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query))
         );
 
-        if (items.length === 0) return;
+        if (promoItems.length > 0) {
+          html = `
+            <section class="category-section">
+              <div class="section-header">
+                <h3 class="section-title">🔥 Produtos em Promoção</h3>
+                <span class="section-count">${promoItems.length} ${promoItems.length === 1 ? "item" : "itens"}</span>
+              </div>
+              <div class="grid">
+                ${promoItems.map(buildProductCardHTML).join("")}
+              </div>
+            </section>
+          `;
+        } else {
+          html = `<p style="color:var(--muted); text-align:center; padding:40px 0;">Nenhum produto em promoção no momento.</p>`;
+        }
+      } else {
+        const sections = [
+          { key: "android", title: "🤖 Cheats Android | Free Fire" },
+          { key: "ios", title: "🍎 Cheats iOS | Free Fire" },
+          { key: "ff", title: "🔥 Produtos Free Fire" }
+        ];
 
-        html += `
-          <section class="category-section">
-            <div class="section-header">
-              <h3 class="section-title">${sec.title}</h3>
-              <span class="section-count">${items.length} ${items.length === 1 ? "item" : "itens"}</span>
-            </div>
-            <div class="grid">
-              ${items.map(buildProductCardHTML).join("")}
-            </div>
-          </section>
-        `;
-      });
+        sections.forEach(sec => {
+          if (currentCategory !== "todos" && currentCategory !== sec.key) return;
+
+          const items = PRODUCTS.filter(p =>
+            p.platform === sec.key &&
+            (p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query))
+          );
+
+          if (items.length === 0) return;
+
+          html += `
+            <section class="category-section">
+              <div class="section-header">
+                <h3 class="section-title">${sec.title}</h3>
+                <span class="section-count">${items.length} ${items.length === 1 ? "item" : "itens"}</span>
+              </div>
+              <div class="grid">
+                ${items.map(buildProductCardHTML).join("")}
+              </div>
+            </section>
+          `;
+        });
+      }
 
       if (!html) {
         html = `<p style="color:var(--muted); text-align:center; padding:40px 0;">Nenhum produto encontrado.</p>`;
@@ -697,19 +940,94 @@
       });
     }
 
+    // ==================== POP-UP DE ANÚNCIO ESPECIAL ====================
+    function showPromoPopup(promo) {
+      if (!promo || !promo.active || !promo.title) return;
+      document.getElementById("promoBadgeDisplay").innerText = promo.badge || "AVISO";
+      document.getElementById("promoTitleDisplay").innerText = promo.title;
+      document.getElementById("promoMessageDisplay").innerText = promo.message || "";
+
+      const ctaBtn = document.getElementById("promoCtaBtn");
+      ctaBtn.innerText = promo.btnText || "Entendi";
+
+      if (promo.btnLink && promo.btnLink.trim() !== "") {
+        ctaBtn.href = promo.btnLink.trim();
+        ctaBtn.target = "_blank";
+        ctaBtn.onclick = () => {
+          document.getElementById("promoModal").classList.remove("open");
+        };
+      } else {
+        ctaBtn.href = "javascript:void(0)";
+        ctaBtn.removeAttribute("target");
+        ctaBtn.onclick = (e) => {
+          e.preventDefault();
+          document.getElementById("promoModal").classList.remove("open");
+        };
+      }
+
+      document.getElementById("promoModal").classList.add("open");
+    }
+
+    function updatePromoToggleUI() {
+      const btn = document.getElementById("togglePromoActiveBtn");
+      if (promoDraftActive) {
+        btn.innerText = "ATIVADO";
+        btn.className = "toggle-status-btn btn-set-online";
+      } else {
+        btn.innerText = "DESATIVADO";
+        btn.className = "toggle-status-btn btn-set-offline";
+      }
+    }
+
+    async function savePromoChanges() {
+      const btn = document.getElementById("savePromoBtn");
+      const statusEl = document.getElementById("promoSaveStatus");
+      btn.disabled = true;
+      statusEl.style.color = "var(--muted)";
+      statusEl.innerText = "Salvando anúncio...";
+
+      const payload = {
+        active: promoDraftActive,
+        badge: document.getElementById("promoBadgeInput").value.trim() || "AVISO",
+        title: document.getElementById("promoTitleInput").value.trim(),
+        message: document.getElementById("promoMessageInput").value.trim(),
+        btnText: document.getElementById("promoBtnTextInput").value.trim() || "Conferir Agora",
+        btnLink: document.getElementById("promoBtnLinkInput").value.trim()
+      };
+
+      try {
+        await set(anuncioRef, payload);
+        CURRENT_PROMO = { ...payload };
+        statusEl.style.color = "var(--neon-green)";
+        statusEl.innerText = payload.active
+          ? "✓ Anúncio especial ativado na entrada da loja!"
+          : "✓ Anúncio salvo como desativado.";
+      } catch (err) {
+        statusEl.style.color = "var(--neon-red)";
+        statusEl.innerText = "Erro ao salvar anúncio: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ==================== WHATSAPP CHECKOUT ====================
     function openWhatsAppModal(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product || !product.online || Number(product.keysStock ?? 0) <= 0) return;
 
       const planIdx = selectedPlanIndex[product.id] || 0;
       const plan = (product.plans && product.plans[planIdx]) || (product.plans && product.plans[0]) || { label: "Plano", price: 15.00 };
+      const isPromo = Boolean(product.promoActive) && Number(product.promoDiscount || 0) > 0;
+      const finalPrice = getDiscountedPrice(plan.price, product);
 
       currentOrder = {
         productName: product.name,
         platform: product.platform,
         platformLabel: product.platformLabel,
         planLabel: plan.label,
-        price: plan.price
+        price: finalPrice,
+        isPromo: isPromo,
+        discount: Number(product.promoDiscount || 0)
       };
 
       const warnBox = document.getElementById("platformWarningBox");
@@ -724,7 +1042,9 @@
       }
 
       document.getElementById("selProductName").innerText = currentOrder.productName;
-      document.getElementById("selProductMeta").innerText = `${currentOrder.platformLabel} • ${currentOrder.planLabel}`;
+      document.getElementById("selProductMeta").innerText =
+        `${currentOrder.platformLabel} • ${currentOrder.planLabel}` +
+        (currentOrder.isPromo ? ` • PROMO -${currentOrder.discount}%` : "");
       document.getElementById("selProductPrice").innerText = formatBRL(currentOrder.price);
 
       updateMessagePreview();
@@ -739,13 +1059,14 @@
       if (!currentOrder) return "";
       const name = document.getElementById("custName").value.trim() || "Não informado";
       const phone = document.getElementById("custPhone").value.trim() || "Não informado";
+      const promoLine = currentOrder.isPromo ? `\n• *Promoção aplicada:* -${currentOrder.discount}% OFF` : "";
 
       return [
         "🔥 *NOVO PEDIDO - BOOYAH VIP STORE*",
         "",
         `• *Produto:* ${currentOrder.productName}`,
         `• *Plataforma:* ${currentOrder.platformLabel}`,
-        `• *Plano:* ${currentOrder.planLabel}`,
+        `• *Plano:* ${currentOrder.planLabel}${promoLine}`,
         `• *Valor:* ${formatBRL(currentOrder.price)}`,
         `• *Nome/Nick:* ${name}`,
         `• *WhatsApp:* ${phone}`,
@@ -768,10 +1089,12 @@
       window.open(url, "_blank");
     }
 
+    // ==================== ADMIN ====================
     function openAdminModal() {
       document.getElementById("adminPinInput").value = "";
       document.getElementById("adminPinError").innerText = "";
       document.getElementById("adminSaveStatus").innerText = "";
+      document.getElementById("promoSaveStatus").innerText = "";
       document.getElementById("adminLoginBox").style.display = "block";
       document.getElementById("adminPanelContent").style.display = "none";
       document.getElementById("adminModal").classList.add("open");
@@ -788,6 +1111,15 @@
 
       errBox.innerText = "";
       adminDraft = JSON.parse(JSON.stringify(PRODUCTS));
+
+      promoDraftActive = Boolean(CURRENT_PROMO.active);
+      document.getElementById("promoBadgeInput").value = CURRENT_PROMO.badge || "TESTE GRÁTIS";
+      document.getElementById("promoTitleInput").value = CURRENT_PROMO.title || "";
+      document.getElementById("promoMessageInput").value = CURRENT_PROMO.message || "";
+      document.getElementById("promoBtnTextInput").value = CURRENT_PROMO.btnText || "Conferir Agora";
+      document.getElementById("promoBtnLinkInput").value = CURRENT_PROMO.btnLink || "";
+      updatePromoToggleUI();
+
       document.getElementById("adminLoginBox").style.display = "none";
       document.getElementById("adminPanelContent").style.display = "block";
       renderAdminProducts();
@@ -806,9 +1138,10 @@
               ${p.online ? "ONLINE" : "OFFLINE"}
             </span>
           </div>
+
           <div class="admin-row-controls">
             <div class="stock-input-group">
-              <label for="stock_${idx}">Keys disp.:</label>
+              <label for="stock_${idx}">Keys:</label>
               <input
                 type="number"
                 inputmode="numeric"
@@ -826,6 +1159,28 @@
               ${p.online ? "Colocar OFFLINE" : "Colocar ONLINE"}
             </button>
           </div>
+
+          <div class="admin-promo-row">
+            <div class="stock-input-group">
+              <label for="disc_${idx}">Promo %:</label>
+              <input
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="99"
+                id="disc_${idx}"
+                class="form-control stock-num"
+                value="${Number(p.promoDiscount ?? 0)}"
+              />
+            </div>
+            <button
+              type="button"
+              class="toggle-status-btn ${p.promoActive ? "btn-promo-on" : "btn-promo-off"}"
+              data-promo-idx="${idx}"
+            >
+              ${p.promoActive ? "🔥 PROMO ATIVA" : "Ativar Promoção"}
+            </button>
+          </div>
         </div>
       `).join("");
 
@@ -833,6 +1188,14 @@
         btn.addEventListener("click", () => {
           const i = Number(btn.dataset.toggleIdx);
           adminDraft[i].online = !adminDraft[i].online;
+          renderAdminProducts();
+        });
+      });
+
+      listEl.querySelectorAll("[data-promo-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.promoIdx);
+          adminDraft[i].promoActive = !adminDraft[i].promoActive;
           renderAdminProducts();
         });
       });
@@ -848,9 +1211,13 @@
       try {
         for (let idx = 0; idx < adminDraft.length; idx++) {
           const item = adminDraft[idx];
-          const input = document.getElementById(`stock_${idx}`);
-          const parsed = input ? parseInt(input.value, 10) : Number(item.keysStock ?? 0);
-          item.keysStock = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+          const stockInput = document.getElementById(`stock_${idx}`);
+          const parsedStock = stockInput ? parseInt(stockInput.value, 10) : Number(item.keysStock ?? 0);
+          item.keysStock = isNaN(parsedStock) || parsedStock < 0 ? 0 : parsedStock;
+
+          const discInput = document.getElementById(`disc_${idx}`);
+          const parsedDisc = discInput ? parseInt(discInput.value, 10) : Number(item.promoDiscount ?? 0);
+          item.promoDiscount = isNaN(parsedDisc) || parsedDisc < 0 ? 0 : Math.min(parsedDisc, 99);
 
           await set(ref(db, "loja/" + item.id), item);
         }
@@ -859,7 +1226,7 @@
         renderCatalog();
 
         statusEl.style.color = "var(--neon-green)";
-        statusEl.innerText = "✓ Atualizado no Firebase para todos os usuários!";
+        statusEl.innerText = "✓ Produtos e promoções salvos no Firebase!";
         setTimeout(() => closeModal("adminModal"), 700);
       } catch (err) {
         statusEl.style.color = "var(--neon-red)";
@@ -869,6 +1236,7 @@
       }
     }
 
+    // ==================== EVENTOS ====================
     document.querySelectorAll(".tab").forEach(tab => {
       tab.addEventListener("click", () => {
         currentCategory = tab.dataset.cat;
@@ -882,6 +1250,22 @@
     document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
     document.getElementById("verifyPinBtn").addEventListener("click", verifyAdminPin);
     document.getElementById("saveAdminBtn").addEventListener("click", saveAdminChanges);
+    document.getElementById("savePromoBtn").addEventListener("click", savePromoChanges);
+    document.getElementById("togglePromoActiveBtn").addEventListener("click", () => {
+      promoDraftActive = !promoDraftActive;
+      updatePromoToggleUI();
+    });
+
+    document.getElementById("closePromoBtn").addEventListener("click", () => {
+      document.getElementById("promoModal").classList.remove("open");
+    });
+
+    document.getElementById("promoModal").addEventListener("click", (e) => {
+      if (e.target.id === "promoModal") {
+        document.getElementById("promoModal").classList.remove("open");
+      }
+    });
+
     document.getElementById("custName").addEventListener("input", updateMessagePreview);
     document.getElementById("custPhone").addEventListener("input", updateMessagePreview);
 
@@ -899,6 +1283,18 @@
 
     renderCatalog();
 
+    // Escuta o anúncio especial (pop-up flutuante) em tempo real
+    onValue(anuncioRef, (snapshot) => {
+      if (snapshot.exists()) {
+        CURRENT_PROMO = { ...DEFAULT_PROMO, ...snapshot.val() };
+        if (CURRENT_PROMO.active && !promoAlreadyShown) {
+          promoAlreadyShown = true;
+          showPromoPopup(CURRENT_PROMO);
+        }
+      }
+    });
+
+    // Escuta estoque/status/promoções dos produtos em tempo real
     get(lojaRef).then((snap) => {
       if (!snap.exists()) {
         return set(lojaRef, DEFAULT_PRODUCTS);
