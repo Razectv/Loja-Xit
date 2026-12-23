@@ -7,15 +7,14 @@
   <style>
     :root {
       --bg: #07080d;
-      --bg-grid: rgba(255, 138, 0, 0.04);
-      --surface: #0f121b;
-      --surface-2: #161b29;
-      --border: #242c40;
-      --neon-orange: #ff8a00;
-      --neon-gold: #ffd000;
-      --neon-cyan: #00f0ff;
-      --neon-green: #00ff88;
-      --neon-red: #ff4757;
+      --surface: #0e1118;
+      --surface-2: #151a26;
+      --border: #232a3b;
+      --orange: #ff8a00;
+      --gold: #ffd000;
+      --cyan: #00f0ff;
+      --green: #00ff88;
+      --red: #ff4757;
       --whatsapp: #25d366;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -33,408 +32,719 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(255, 138, 0, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 25%, rgba(0, 240, 255, 0.10), transparent 35%),
-        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        radial-gradient(circle at 20% 0%, rgba(255, 138, 0, 0.14), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(0, 240, 255, 0.08), transparent 35%);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 85px;
     }
 
-    input, select, textarea {
-      font-size: 16px !important;
-    }
+    input, select, textarea { font-size: 16px !important; }
 
+    /* HEADER */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       background: rgba(7, 8, 13, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 138, 0, 0.28);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
-      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 138, 0, 0.25);
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .brand {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
-      flex: 1;
+    }
+
+    .icon-circle {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .icon-circle.orange {
+      background: linear-gradient(135deg, var(--orange), #ff6b00);
+      border-color: var(--gold);
+      color: #090a0f;
+      box-shadow: 0 0 14px rgba(255, 138, 0, 0.45);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--bg);
+    }
+    .cart-badge.show { display: flex; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
 
     .brand-logo {
       width: 34px;
       height: 34px;
-      flex-shrink: 0;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--neon-orange), var(--neon-gold));
-      color: #090a0f;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      color: #08090d;
       font-weight: 900;
+      font-size: 13px;
       display: grid;
       place-items: center;
-      font-size: 14px;
-      box-shadow: 0 0 14px rgba(255, 138, 0, 0.5);
-    }
-
-    .brand-text {
-      min-width: 0;
-      flex: 1;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(255, 138, 0, 0.4);
     }
 
     .brand-text h1 {
       font-size: 13.5px;
       font-weight: 900;
       letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ffffff, var(--neon-gold));
+      line-height: 1.05;
+      background: linear-gradient(90deg, #ffffff, var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    @media (min-width: 420px) {
-      .brand-text h1 { font-size: 15.5px; }
-      .brand-logo { width: 38px; height: 38px; font-size: 16px; }
-      header { padding: 13px 16px; }
     }
 
     .brand-text span {
-      font-size: 10.5px;
-      color: var(--neon-green);
+      font-size: 10px;
+      color: var(--green);
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 4px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .pulse-dot {
       width: 6px;
       height: 6px;
-      flex-shrink: 0;
       border-radius: 50%;
-      background: var(--neon-green);
-      box-shadow: 0 0 8px var(--neon-green);
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
       display: inline-block;
     }
 
-    .header-actions {
+    .header-right {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .header-btn, .admin-btn {
-      padding: 7px 9px;
-      border-radius: 9px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    @media (min-width: 420px) {
-      .header-btn, .admin-btn { padding: 8px 12px; font-size: 12px; gap: 5px; }
-    }
-
-    .header-btn {
-      background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      color: var(--whatsapp);
-    }
-
-    .admin-btn {
-      background: var(--surface-2);
-      border: 1px solid rgba(0, 240, 255, 0.38);
-      color: var(--neon-cyan);
-    }
-
-    .container {
-      max-width: 1040px;
+    /* SEARCH BAR */
+    .search-bar-wrap {
+      display: none;
+      padding: 10px 12px 0;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 16px;
     }
-
-    .hero {
-      position: relative;
-      background: linear-gradient(135deg, #151927 0%, #0d1019 60%, #1c130a 100%);
-      border: 1px solid rgba(255, 138, 0, 0.35);
-      border-radius: var(--radius);
-      padding: 20px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 0 28px rgba(255, 138, 0, 0.10);
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "BOOYAH";
-      position: absolute;
-      right: -10px;
-      bottom: -14px;
-      font-size: 54px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: rgba(255, 138, 0, 0.06);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: linear-gradient(90deg, rgba(255, 138, 0, 0.2), rgba(255, 208, 0, 0.15));
-      color: var(--neon-gold);
-      border: 1px solid rgba(255, 208, 0, 0.4);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.5px;
-    }
-
-    .hero h2 {
-      font-size: 20px;
-      font-weight: 900;
-      margin-bottom: 6px;
-      line-height: 1.25;
-    }
-
-    .hero h2 span {
-      color: var(--neon-orange);
-      text-shadow: 0 0 12px rgba(255, 138, 0, 0.45);
-    }
-
-    .hero p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-      max-width: 650px;
-    }
-
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      margin-bottom: 20px;
-    }
-
+    .search-bar-wrap.open { display: block; }
     .search-input {
       width: 100%;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 138, 0, 0.4);
       color: var(--text);
-      padding: 13px 15px;
+      padding: 11px 14px;
       border-radius: 12px;
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--neon-orange);
-      box-shadow: 0 0 15px rgba(255, 138, 0, 0.22);
+    /* DRAWER LATERAL */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 8, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      width: 265px;
+      max-width: 82vw;
+      height: 100%;
+      background: var(--surface);
+      border-right: 1px solid rgba(255, 138, 0, 0.35);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-item.active {
+      border-color: var(--orange);
+      color: var(--gold);
+      background: rgba(255, 138, 0, 0.14);
+    }
+
+    /* MAIN */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 10px;
     }
 
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 10px;
       scrollbar-width: none;
     }
-
     .tabs::-webkit-scrollbar { display: none; }
 
     .tab {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 9px 15px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
-
     .tab.active {
-      background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold));
+      background: linear-gradient(90deg, var(--orange), var(--gold));
       color: #08090d;
-      border-color: var(--neon-gold);
-      box-shadow: 0 0 16px rgba(255, 138, 0, 0.4);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 138, 0, 0.35);
     }
-
-    .category-section { margin-bottom: 28px; }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      margin: 12px 2px 10px;
     }
+    .section-title { font-size: 14.5px; font-weight: 900; }
+    .section-count { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 
-    .section-title { font-size: 16px; font-weight: 900; }
-    .section-count { font-size: 12px; color: var(--muted); font-weight: 600; }
-
+    /* 2-COLUMN GRID */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (min-width: 920px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
     .card {
-      background: linear-gradient(180deg, var(--surface) 0%, #0b0e16 100%);
+      background: linear-gradient(180deg, #121622 0%, #0b0d14 100%);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 13px;
-      position: relative;
     }
 
     .card.is-promo {
       border-color: rgba(255, 208, 0, 0.65);
-      box-shadow: 0 0 20px rgba(255, 138, 0, 0.16);
+      box-shadow: 0 0 18px rgba(255, 138, 0, 0.16);
     }
 
-    .card.is-offline {
-      opacity: 0.78;
-      border-color: rgba(255, 71, 87, 0.35);
-      box-shadow: none;
+    .card.is-blocked { opacity: 0.78; }
+
+    .card-clickable { cursor: pointer; }
+
+    /* COVER */
+    .card-cover {
+      position: relative;
+      height: 112px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
     }
 
-    .promo-tag-card {
-      display: inline-block;
-      margin-top: 8px;
-      background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold));
-      color: #08090d;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 9px;
-      border-radius: 6px;
-      letter-spacing: 0.4px;
+    .cover-android {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(0, 255, 136, 0.35), transparent 55%),
+        linear-gradient(135deg, #0b1915 0%, #0e131e 55%, #1d1408 100%);
+    }
+    .cover-ios {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(0, 240, 255, 0.38), transparent 55%),
+        linear-gradient(135deg, #0b1626 0%, #111322 55%, #231124 100%);
+    }
+    .cover-ff {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255, 138, 0, 0.45), transparent 55%),
+        linear-gradient(135deg, #211206 0%, #120e16 60%, #1d0c0c 100%);
     }
 
-    .card-top {
+    .card-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,8,13,0.12) 0%, rgba(7,8,13,0.78) 100%);
+    }
+
+    .cover-top-icons {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      right: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      z-index: 2;
+    }
+
+    .bolt-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), #ff5e00);
+      color: #fff;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 10px rgba(255, 138, 0, 0.55);
+    }
+
+    .fav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(7, 8, 13, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .fav-btn.active { color: #ff4757; border-color: #ff4757; }
+
+    .cover-label {
+      position: relative;
+      z-index: 2;
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .cover-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .card-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      min-height: 31px;
+    }
+
+    .card-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
-    .plat-badge {
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 7px;
-      letter-spacing: 0.5px;
+    .old-price {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-decoration: line-through;
     }
 
-    .plat-android { background: rgba(0, 255, 136, 0.12); color: var(--neon-green); border: 1px solid rgba(0, 255, 136, 0.38); }
-    .plat-ios { background: rgba(0, 240, 255, 0.12); color: var(--neon-cyan); border: 1px solid rgba(0, 240, 255, 0.38); }
-    .plat-ff { background: rgba(255, 138, 0, 0.14); color: var(--neon-gold); border: 1px solid rgba(255, 138, 0, 0.42); }
+    .card-price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--orange);
+    }
 
-    .status-badges { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+    .card-pix-note {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: -3px;
+    }
 
-    .online-pill { color: var(--neon-green); background: rgba(0, 255, 136, 0.12); border: 1px solid rgba(0, 255, 136, 0.3); padding: 2px 7px; border-radius: 999px; }
-    .offline-pill { color: var(--neon-red); background: rgba(255, 71, 87, 0.14); border: 1px solid rgba(255, 71, 87, 0.38); padding: 2px 7px; border-radius: 999px; }
-    .stock-pill { color: var(--neon-cyan); background: rgba(0, 240, 255, 0.10); border: 1px solid rgba(0, 240, 255, 0.28); padding: 2px 7px; border-radius: 999px; }
-    .stock-empty { color: var(--neon-red); background: rgba(255, 71, 87, 0.12); border: 1px solid rgba(255, 71, 87, 0.35); padding: 2px 7px; border-radius: 999px; }
+    .badges-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
 
-    .card h3 { font-size: 17px; font-weight: 800; margin-top: 9px; margin-bottom: 5px; color: #ffffff; }
-    .card p { font-size: 13px; color: var(--muted); line-height: 1.42; }
+    .status-chip {
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
 
-    .plan-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
-    .plan-btn { background: #080a10; border: 1px solid var(--border); color: var(--muted); padding: 8px 4px; border-radius: 10px; cursor: pointer; text-align: center; }
-    .plan-btn span { display: block; font-size: 11px; font-weight: 700; }
-    .plan-btn strong { display: block; font-size: 12px; color: var(--text); margin-top: 2px; }
-    .plan-btn.active { border-color: var(--neon-orange); background: rgba(255, 138, 0, 0.13); box-shadow: 0 0 12px rgba(255, 138, 0, 0.22); }
-    .plan-btn.active span { color: var(--neon-gold); }
+    .st-online { background: rgba(0, 255, 136, 0.14); color: var(--green); border: 1px solid rgba(0, 255, 136, 0.38); }
+    .st-manutencao { background: rgba(255, 138, 0, 0.16); color: var(--gold); border: 1px solid rgba(255, 208, 0, 0.45); }
+    .st-teste { background: rgba(0, 240, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0, 240, 255, 0.42); }
+    .st-offline { background: rgba(255, 71, 87, 0.14); color: var(--red); border: 1px solid rgba(255, 71, 87, 0.4); }
+    .st-stock { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; border: 1px solid var(--border); }
 
-    .card-footer { border-top: 1px solid var(--border); padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .price-box small { display: block; font-size: 11px; color: var(--muted); }
-    .price-box .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-right: 4px; font-weight: 600; }
-    .price-box strong { font-size: 20px; font-weight: 900; color: #ffffff; }
-    .price-box strong.promo-price { color: var(--neon-gold); }
+    .mini-promo {
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      color: #08090d;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
 
     .buy-btn {
-      background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
-      color: #031409;
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px 6px;
+      border-radius: 10px;
       border: none;
-      padding: 11px 15px;
-      border-radius: 11px;
-      font-weight: 900;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      color: #090a0f;
       font-size: 12px;
+      font-weight: 900;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 0 12px rgba(255, 138, 0, 0.28);
     }
 
-    .buy-btn:disabled { background: #273043; color: #94a3b8; cursor: not-allowed; }
+    .buy-btn:disabled {
+      background: #1f2533;
+      color: #8291a8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
 
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(3, 4, 8, 0.86);
       backdrop-filter: blur(6px);
-      z-index: 100;
+      z-index: 150;
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
-
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
-    }
-
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
     .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface);
-      border: 1px solid rgba(255, 138, 0, 0.4);
+      border: 1px solid rgba(255, 138, 0, 0.45);
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 22px 22px 0 0;
-      padding: 20px;
+      padding: 18px;
     }
-
     @media (min-width: 640px) { .modal { border-radius: 18px; } }
 
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .modal-header h3 { font-size: 17px; font-weight: 900; color: var(--neon-gold); }
-    .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 9px; cursor: pointer; font-weight: bold; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h3 { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 800;
+    }
 
-    .alert-platform { background: rgba(255, 138, 0, 0.12); border: 1px solid rgba(255, 138, 0, 0.42); color: #fde68a; font-size: 12px; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; line-height: 1.4; }
-    .summary-box { background: #080a10; border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-    .form-control { width: 100%; background: #080a10; border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 10px; outline: none; }
-    textarea.form-control { resize: vertical; min-height: 82px; line-height: 1.4; }
-    .preview-box { background: #080a10; border: 1px dashed rgba(37, 211, 102, 0.45); border-radius: 12px; padding: 12px; margin-bottom: 15px; font-size: 12px; color: #cbd5e1; white-space: pre-line; line-height: 1.48; }
-    .btn-whatsapp { width: 100%; padding: 15px; border-radius: 12px; border: none; background: linear-gradient(90deg, var(--whatsapp), #1ee86c); color: #031409; font-weight: 900; font-size: 14px; cursor: pointer; }
-    .btn-primary { width: 100%; padding: 13px; border-radius: 11px; border: none; background: linear-gradient(90deg, var(--neon-orange), var(--neon-gold)); color: #08090d; font-weight: 900; font-size: 14px; cursor: pointer; }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    /* DETALHES DO PRODUTO */
+    .detail-cover {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .detail-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .detail-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      white-space: pre-line;
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
 
-    /* Pop-up flutuante central exclusivo para ANÚNCIOS ESPECIAIS */
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-outline-cart {
+      padding: 13px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--orange);
+      background: rgba(255, 138, 0, 0.12);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-outline-cart:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-direct-buy {
+      padding: 13px 10px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      color: #08090d;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-direct-buy:disabled {
+      background: #1f2533;
+      color: #8291a8;
+      cursor: not-allowed;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .plan-opt {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 4px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .plan-opt span { display: block; font-size: 11px; font-weight: 700; }
+    .plan-opt strong { display: block; font-size: 13px; color: #fff; margin-top: 2px; }
+    .plan-opt.active {
+      border-color: var(--orange);
+      background: rgba(255, 138, 0, 0.14);
+      box-shadow: 0 0 12px rgba(255, 138, 0, 0.25);
+    }
+    .plan-opt.active span { color: var(--gold); }
+
+    .alert-platform {
+      background: rgba(255, 138, 0, 0.12);
+      border: 1px solid rgba(255, 138, 0, 0.42);
+      color: #fde68a;
+      font-size: 12px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* CARRINHO */
+    .cart-item {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-remove {
+      background: rgba(255, 71, 87, 0.15);
+      border: 1px solid rgba(255, 71, 87, 0.4);
+      color: var(--red);
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      background: #080a10;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .preview-box {
+      background: #080a10;
+      border: 1px dashed rgba(37, 211, 102, 0.45);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.45;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
+      color: #031409;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #121826;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 300;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* POP-UP ANÚNCIO ESPECIAL */
     .promo-backdrop {
       position: fixed;
       inset: 0;
@@ -446,186 +756,182 @@
       justify-content: center;
       padding: 18px;
     }
-
     .promo-backdrop.open { display: flex; }
 
     .promo-card {
       position: relative;
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
       background: linear-gradient(160deg, #161b29 0%, #0a0d15 65%, #0c1f29 100%);
-      border: 1.5px solid var(--neon-cyan);
-      box-shadow: 0 0 38px rgba(0, 240, 255, 0.25), 0 18px 50px rgba(0, 0, 0, 0.8);
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 36px rgba(0, 240, 255, 0.25);
       border-radius: 20px;
-      padding: 24px 20px 20px;
+      padding: 24px 18px 18px;
       text-align: center;
-      animation: promoPop 0.25s ease-out;
     }
-
-    @keyframes promoPop {
-      from { transform: scale(0.88); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
     .promo-close {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
+      top: 11px;
+      right: 11px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 14px;
+      color: #fff;
       font-weight: 800;
       cursor: pointer;
     }
-
     .promo-badge {
       display: inline-block;
-      background: linear-gradient(90deg, var(--neon-cyan), #38bdf8);
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
       color: #061018;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
-    }
-
-    .promo-title {
-      font-size: 20px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.25;
       margin-bottom: 10px;
+      text-transform: uppercase;
     }
-
-    .promo-message {
-      font-size: 13.5px;
-      color: #cbd5e1;
-      line-height: 1.5;
-      white-space: pre-line;
-      margin-bottom: 18px;
-    }
-
+    .promo-title { font-size: 19px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+    .promo-message { font-size: 13px; color: #cbd5e1; line-height: 1.48; white-space: pre-line; margin-bottom: 16px; }
     .promo-cta {
       display: block;
       width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
+      padding: 12px;
+      border-radius: 11px;
       background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
       color: #031409;
-      font-size: 14px;
       font-weight: 900;
+      font-size: 13.5px;
       text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.35);
     }
-
-    /* Admin Anúncio Box */
-    .admin-section-box {
-      background: #080a10;
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 18px;
-    }
-
-    .admin-section-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--neon-cyan);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .admin-row { background: #080a10; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
-    .admin-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .admin-row-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .admin-promo-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
-    .stock-input-group { display: flex; align-items: center; gap: 6px; }
-    .stock-input-group label { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .stock-num { width: 74px !important; padding: 7px 8px !important; text-align: center; font-weight: 800; }
-    .toggle-status-btn { padding: 8px 11px; border-radius: 9px; font-size: 11px; font-weight: 900; cursor: pointer; border: none; }
-    .btn-set-online { background: rgba(0, 255, 136, 0.16); color: var(--neon-green); border: 1px solid rgba(0, 255, 136, 0.45); }
-    .btn-set-offline { background: rgba(255, 71, 87, 0.16); color: var(--neon-red); border: 1px solid rgba(255, 71, 87, 0.45); }
-    .btn-promo-on { background: rgba(255, 208, 0, 0.18); color: var(--neon-gold); border: 1px solid rgba(255, 208, 0, 0.55); }
-    .btn-promo-off { background: rgba(148, 163, 184, 0.12); color: var(--muted); border: 1px solid var(--border); }
-    .pin-error { color: var(--neon-red); font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; }
-    .sync-status { font-size: 11px; color: var(--muted); margin-top: 6px; }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="brand">
-      <div class="brand-logo">FF</div>
-      <div class="brand-text">
-        <h1>BOOYAH VIP STORE</h1>
-        <span><i class="pulse-dot"></i> <span id="dbSyncLabel">Sincronizando...</span></span>
+    <div class="header-left">
+      <button class="icon-circle" id="openDrawerBtn" aria-label="Menu">☰</button>
+      <div class="brand">
+        <div class="brand-logo">FF</div>
+        <div class="brand-text">
+          <h1>BOOYAH VIP STORE</h1>
+          <span><i class="pulse-dot"></i> <span id="dbSyncLabel">Online</span></span>
+        </div>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="admin-btn" id="openAdminBtn">🔐 Admin</button>
-      <a id="headerSupportLink" href="#" target="_blank" class="header-btn">💬 Zap</a>
+    <div class="header-right">
+      <button class="icon-circle" id="toggleSearchBtn" aria-label="Buscar">🔍</button>
+      <button class="icon-circle orange" id="openCartBtn" aria-label="Carrinho">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="hero-badge">🔥 LOJA OFICIAL • ESTOQUE & STATUS EM TEMPO REAL</span>
-      <h2>Domine a partida com <span>Android, iOS & Free Fire</span></h2>
-      <p>Confira a disponibilidade de keys e o status de cada produto antes de pedir no WhatsApp. Planos de <b>1 Dia (R$ 15)</b>, <b>7 Dias (R$ 30)</b> ou <b>30 Dias (R$ 50)</b>.</p>
-    </section>
+  <div class="search-bar-wrap" id="searchBarWrap">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar painel, holograma, proxy, bypass, guest..." />
+  </div>
 
-    <section class="controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar painel, holograma, proxy, bypass, guest..." />
-      <div class="tabs">
-        <button class="tab active" data-cat="todos">⚡ Todos</button>
-        <button class="tab" data-cat="promos">🔥 Promoções</button>
-        <button class="tab" data-cat="android">🤖 Cheats Android</button>
-        <button class="tab" data-cat="ios">🍎 Cheats iOS</button>
-        <button class="tab" data-cat="ff">🔥 Produtos Free Fire</button>
+  <!-- DRAWER LATERAL -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer">
+      <div class="drawer-title">
+        <span>BOOYAH VIP STORE</span>
+        <button class="close-btn" id="closeDrawerBtn">✕</button>
       </div>
-    </section>
+      <button class="drawer-item active" data-cat="todos">⚡ Todos os Produtos</button>
+      <button class="drawer-item" data-cat="promos">🔥 Em Promoção</button>
+      <button class="drawer-item" data-cat="android">🤖 Cheats Android</button>
+      <button class="drawer-item" data-cat="ios">🍎 Cheats iOS</button>
+      <button class="drawer-item" data-cat="ff">🎯 Produtos Free Fire</button>
+      <button class="drawer-item" data-cat="favs">❤️ Favoritos</button>
+      <a id="drawerSupportLink" href="#" target="_blank" class="drawer-item" style="text-decoration:none; color:var(--whatsapp); margin-top:auto;">💬 Suporte WhatsApp</a>
+    </aside>
+  </div>
 
+  <main class="container">
+    <div class="tabs">
+      <button class="tab active" data-cat="todos">⚡ Todos</button>
+      <button class="tab" data-cat="promos">🔥 Promo</button>
+      <button class="tab" data-cat="android">🤖 Android</button>
+      <button class="tab" data-cat="ios">🍎 iOS</button>
+      <button class="tab" data-cat="ff">🎯 Free Fire</button>
+    </div>
     <div id="catalogContainer"></div>
   </main>
 
-  <!-- POP-UP FLUTUANTE EXCLUSIVO PARA ANÚNCIOS ESPECIAIS (ex: Teste Grátis) -->
+  <!-- POP-UP FLUTUANTE DE ANÚNCIO ESPECIAL -->
   <div class="promo-backdrop" id="promoModal">
     <div class="promo-card">
-      <button class="promo-close" id="closePromoBtn" aria-label="Fechar anúncio">✕</button>
-      <span class="promo-badge" id="promoBadgeDisplay">TESTE GRATUITO</span>
+      <button class="promo-close" id="closePromoBtn">✕</button>
+      <span class="promo-badge" id="promoBadgeDisplay">TESTE GRÁTIS</span>
       <h2 class="promo-title" id="promoTitleDisplay">Anúncio Especial</h2>
-      <p class="promo-message" id="promoMessageDisplay">Detalhes do anúncio</p>
+      <p class="promo-message" id="promoMessageDisplay"></p>
       <a href="#" target="_blank" class="promo-cta" id="promoCtaBtn">Conferir Agora</a>
     </div>
   </div>
 
-  <!-- MODAL WHATSAPP CHECKOUT -->
+  <!-- MODAL DE DETALHES DO PRODUTO -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">Detalhes do Produto</h3>
+        <button class="close-btn" id="closeDetailModal">✕</button>
+      </div>
+
+      <div class="detail-cover" id="detailCover"></div>
+
+      <div class="badges-row" id="detailBadges" style="margin-bottom:10px;"></div>
+      <div id="detailWarningBox" class="alert-platform"></div>
+
+      <p class="detail-desc" id="detailDesc"></p>
+
+      <div id="detailPlanSelector" class="plan-grid"></div>
+
+      <div class="summary-box">
+        <div>
+          <strong style="display:block; font-size:13.5px;">Valor selecionado</strong>
+          <small id="detailSelectedPlan" style="color:var(--cyan); font-size:11.5px; font-weight:800;">Plano</small>
+        </div>
+        <strong id="detailPrice" style="color:var(--gold); font-size:20px; font-weight:900;">R$ 0,00</strong>
+      </div>
+
+      <div class="detail-actions">
+        <button class="btn-outline-cart" id="addToCartBtn">🛒 Add Carrinho</button>
+        <button class="btn-direct-buy" id="buyNowBtn">⚡ Comprar Agora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DO CARRINHO -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛒 Seu Carrinho</h3>
+        <button class="close-btn" id="closeCartModal">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div class="summary-box" id="cartTotalBox" style="display:none;">
+        <strong style="font-size:14px;">Total no PIX</strong>
+        <strong id="cartTotalValue" style="color:var(--gold); font-size:20px; font-weight:900;">R$ 0,00</strong>
+      </div>
+
+      <button class="btn-whatsapp" id="checkoutCartBtn" style="display:none;">🚀 Finalizar Carrinho no WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CHECKOUT WHATSAPP -->
   <div class="modal-backdrop" id="whatsappModal">
     <div class="modal">
       <div class="modal-header">
         <h3>📲 Finalizar Pedido no WhatsApp</h3>
-        <button class="close-btn" data-close="whatsappModal">✕</button>
+        <button class="close-btn" id="closeWaModal">✕</button>
       </div>
-      <div id="platformWarningBox" class="alert-platform"></div>
-      <div class="summary-box">
-        <div>
-          <strong id="selProductName" style="display:block; font-size:15px;">Produto</strong>
-          <small id="selProductMeta" style="color:var(--neon-cyan); font-size:12px; font-weight:800;">Plataforma • Plano</small>
-        </div>
-        <strong id="selProductPrice" style="color:var(--neon-gold); font-size:20px; font-weight:900;">R$ 0,00</strong>
-      </div>
+
       <div class="form-group">
         <label>Seu Nome ou Nick</label>
         <input type="text" id="custName" class="form-control" placeholder="Ex: João / @nickff" />
@@ -634,81 +940,19 @@
         <label>Seu WhatsApp (com DDD)</label>
         <input type="tel" inputmode="numeric" id="custPhone" class="form-control" placeholder="Ex: 65996674273" />
       </div>
-      <label style="display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
-        Resumo que será enviado no WhatsApp:
-      </label>
+
       <div class="preview-box" id="waMessagePreview"></div>
       <button class="btn-whatsapp" id="sendWhatsAppBtn">🚀 Enviar Pedido e Receber Pix</button>
     </div>
   </div>
 
-  <!-- MODAL ADMIN -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>🔐 Painel Administrativo</h3>
-        <button class="close-btn" data-close="adminModal">✕</button>
-      </div>
-      <div id="adminLoginBox">
-        <div class="form-group">
-          <label>Digite a senha PIN do Administrador</label>
-          <input type="password" inputmode="numeric" id="adminPinInput" class="form-control" placeholder="••••••" maxlength="12" />
-        </div>
-        <button class="btn-primary" id="verifyPinBtn">Entrar no Painel</button>
-        <div class="pin-error" id="adminPinError"></div>
-      </div>
-
-      <div id="adminPanelContent" style="display:none;">
-        <!-- SEÇÃO 1: ANÚNCIOS ESPECIAIS (POP-UP FLUTUANTE) -->
-        <div class="admin-section-box">
-          <div class="admin-section-title">
-            <span>📢 Anúncio Especial (Pop-up)</span>
-            <button type="button" class="toggle-status-btn btn-set-offline" id="togglePromoActiveBtn">DESATIVADO</button>
-          </div>
-          <p style="font-size:11px; color:var(--muted); margin-bottom:10px; line-height:1.35;">
-            Use apenas para avisos especiais como <b>testes gratuitos</b>, drop free ou novidades. Aparece flutuando ao entrar na loja.
-          </p>
-          <div class="form-group">
-            <label>Selo (ex: TESTE GRÁTIS, AVISO, DROP FREE)</label>
-            <input type="text" id="promoBadgeInput" class="form-control" placeholder="TESTE GRÁTIS" />
-          </div>
-          <div class="form-group">
-            <label>Título do anúncio</label>
-            <input type="text" id="promoTitleInput" class="form-control" placeholder="Ex: Teste Gratuito Liberado!" />
-          </div>
-          <div class="form-group">
-            <label>Mensagem</label>
-            <textarea id="promoMessageInput" class="form-control" placeholder="Explique como pegar o teste grátis ou o aviso especial..."></textarea>
-          </div>
-          <div class="form-group">
-            <label>Texto do botão</label>
-            <input type="text" id="promoBtnTextInput" class="form-control" placeholder="Ex: Garantir Teste no Zap" />
-          </div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label>Link do botão (opcional — deixe vazio só para fechar)</label>
-            <input type="url" id="promoBtnLinkInput" class="form-control" placeholder="Ex: https://wa.me/5511967793515" />
-          </div>
-          <button type="button" class="btn-primary" id="savePromoBtn">💾 Salvar Anúncio Especial</button>
-          <div class="sync-status" id="promoSaveStatus"></div>
-        </div>
-
-        <!-- SEÇÃO 2: ESTOQUE, STATUS & PROMOÇÕES DOS PRODUTOS -->
-        <p style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.4;">
-          Controle estoque, status (<b>ONLINE/OFFLINE</b>) e <b>Promoções</b> de cada produto (com desconto em % aplicado direto no card):
-        </p>
-        <div id="adminProductsList"></div>
-        <button class="btn-primary" id="saveAdminBtn" style="margin-top:10px;">💾 Salvar Produtos no Firebase</button>
-        <div class="sync-status" id="adminSaveStatus"></div>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toastMsg">✓ Adicionado ao carrinho!</div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     const WHATSAPP_NUMBER = "5565996674273";
-    const ADMIN_PIN = "260619";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD4rUtYNR3gfZJtED8fbNTtKWgugM04y0Q",
@@ -733,47 +977,71 @@
     ];
 
     const DEFAULT_PRODUCTS = {
-      "painel-android": { order: 1, id: "painel-android", platform: "android", platformLabel: "ANDROID", name: "Painel Android", description: "Painel completo para Android com funções otimizadas para partidas ranqueadas.", plans: STANDARD_PLANS, keysStock: 25, online: true, promoActive: false, promoDiscount: 0 },
-      "painel-android-external": { order: 2, id: "painel-android-external", platform: "android", platformLabel: "ANDROID", name: "Painel Android External", description: "Painel externo leve e discreto para dispositivos Android.", plans: STANDARD_PLANS, keysStock: 18, online: true, promoActive: false, promoDiscount: 0 },
-      "proxy-menu-android": { order: 3, id: "proxy-menu-android", platform: "android", platformLabel: "ANDROID", name: "Proxy Menu Android", description: "Menu via proxy com ativação rápida e estabilidade nas partidas.", plans: STANDARD_PLANS, keysStock: 12, online: true, promoActive: false, promoDiscount: 0 },
-      "remote-android-bypass": { order: 4, id: "remote-android-bypass", platform: "android", platformLabel: "ANDROID", name: "Remote Android Bypass", description: "Sistema bypass remoto para Android.", plans: STANDARD_PLANS, keysStock: 10, online: true, promoActive: false, promoDiscount: 0 },
-      "aimbot-com-holograma": { order: 5, id: "aimbot-com-holograma", platform: "android", platformLabel: "ANDROID", name: "Aimbot com Holograma", description: "Combo Android unindo assistência de mira (Aimbot) e visão Holograma.", plans: STANDARD_PLANS, keysStock: 20, online: true, promoActive: false, promoDiscount: 0 },
-      "holograma-android": { order: 6, id: "holograma-android", platform: "android", platformLabel: "ANDROID", name: "Holograma Android", description: "Visualização de inimigos e posições no Android.", plans: STANDARD_PLANS, keysStock: 30, online: true, promoActive: false, promoDiscount: 0 },
+      "painel-android": { order: 1, id: "painel-android", platform: "android", platformLabel: "ANDROID", name: "Painel Android", description: "Painel completo para Android com funções otimizadas para partidas ranqueadas.", plans: STANDARD_PLANS, keysStock: 25, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "painel-android-external": { order: 2, id: "painel-android-external", platform: "android", platformLabel: "ANDROID", name: "Painel Android External", description: "Painel externo leve e discreto para dispositivos Android.", plans: STANDARD_PLANS, keysStock: 18, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "proxy-menu-android": { order: 3, id: "proxy-menu-android", platform: "android", platformLabel: "ANDROID", name: "Proxy Menu Android", description: "Menu via proxy com ativação rápida e estabilidade nas partidas.", plans: STANDARD_PLANS, keysStock: 12, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "remote-android-bypass": { order: 4, id: "remote-android-bypass", platform: "android", platformLabel: "ANDROID", name: "Remote Android Bypass", description: "Sistema bypass remoto para Android.", plans: STANDARD_PLANS, keysStock: 10, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "aimbot-com-holograma": { order: 5, id: "aimbot-com-holograma", platform: "android", platformLabel: "ANDROID", name: "Aimbot com Holograma", description: "Combo Android unindo assistência de mira e visão Holograma.", plans: STANDARD_PLANS, keysStock: 20, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "holograma-android": { order: 6, id: "holograma-android", platform: "android", platformLabel: "ANDROID", name: "Holograma Android", description: "Visualização de inimigos e posições no Android.", plans: STANDARD_PLANS, keysStock: 30, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
 
-      "painel-ios-rage": { order: 7, id: "painel-ios-rage", platform: "ios", platformLabel: "iOS", name: "Painel iOS Rage", description: "Painel para iPhone/iPad focado em máxima performance.", plans: STANDARD_PLANS, keysStock: 15, online: true, promoActive: false, promoDiscount: 0 },
-      "painel-ios-safe": { order: 8, id: "painel-ios-safe", platform: "ios", platformLabel: "iOS", name: "Painel iOS Safe", description: "Configuração discreta para jogar no iOS.", plans: STANDARD_PLANS, keysStock: 22, online: true, promoActive: false, promoDiscount: 0 },
-      "hs-ios-external": { order: 9, id: "hs-ios-external", platform: "ios", platformLabel: "iOS", name: "HS iOS External", description: "Auxílio externo de precisão para iOS.", plans: STANDARD_PLANS, keysStock: 14, online: true, promoActive: false, promoDiscount: 0 },
-      "remote-ios-bypass": { order: 10, id: "remote-ios-bypass", platform: "ios", platformLabel: "iOS", name: "Remote iOS Bypass", description: "Bypass remoto dedicado para dispositivos Apple (iPhone e iPad).", plans: STANDARD_PLANS, keysStock: 9, online: true, promoActive: false, promoDiscount: 0 },
-      "holograma-ios": { order: 11, id: "holograma-ios", platform: "ios", platformLabel: "iOS", name: "Holograma iOS", description: "Holograma ESP otimizado para sistema iOS.", plans: STANDARD_PLANS, keysStock: 16, online: true, promoActive: false, promoDiscount: 0 },
+      "painel-ios-rage": { order: 7, id: "painel-ios-rage", platform: "ios", platformLabel: "iOS", name: "Painel iOS Rage", description: "Painel para iPhone/iPad focado em máxima performance.", plans: STANDARD_PLANS, keysStock: 15, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "painel-ios-safe": { order: 8, id: "painel-ios-safe", platform: "ios", platformLabel: "iOS", name: "Painel iOS Safe", description: "Configuração discreta para jogar no iOS.", plans: STANDARD_PLANS, keysStock: 22, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "hs-ios-external": { order: 9, id: "hs-ios-external", platform: "ios", platformLabel: "iOS", name: "HS iOS External", description: "Auxílio externo de precisão para iOS.", plans: STANDARD_PLANS, keysStock: 14, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "remote-ios-bypass": { order: 10, id: "remote-ios-bypass", platform: "ios", platformLabel: "iOS", name: "Remote iOS Bypass", description: "Bypass remoto dedicado para dispositivos Apple (iPhone e iPad).", plans: STANDARD_PLANS, keysStock: 9, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "holograma-ios": { order: 11, id: "holograma-ios", platform: "ios", platformLabel: "iOS", name: "Holograma iOS", description: "Holograma ESP otimizado para sistema iOS.", plans: STANDARD_PLANS, keysStock: 16, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
 
-      "contas-guest": { order: 12, id: "contas-guest", platform: "ff", platformLabel: "FREE FIRE", name: "Contas Guest", description: "Conta Guest pronta para uso imediato no Free Fire.", plans: [{ id: "unit", label: "Unidade", price: 15.00 }], keysStock: 40, online: true, promoActive: false, promoDiscount: 0 },
-      "textura-skins": { order: 13, id: "textura-skins", platform: "ff", platformLabel: "FREE FIRE", name: "Textura Skins", description: "Pacote visual de skins e roupas personalizadas para Free Fire.", plans: [{ id: "acesso", label: "Acesso", price: 15.00 }], keysStock: 50, online: true, promoActive: false, promoDiscount: 0 },
-      "reset-key": { order: 14, id: "reset-key", platform: "ff", platformLabel: "FREE FIRE", name: "Reset Key", description: "Reset de HWID/ID para vincular sua key em outro aparelho.", plans: [{ id: "1x", label: "1x Reset", price: 15.00 }], keysStock: 35, online: true, promoActive: false, promoDiscount: 0 }
-    };
-
-    const DEFAULT_PROMO = {
-      active: false,
-      badge: "TESTE GRÁTIS",
-      title: "",
-      message: "",
-      btnText: "Conferir Agora",
-      btnLink: ""
+      "contas-guest": { order: 12, id: "contas-guest", platform: "ff", platformLabel: "FREE FIRE", name: "Contas Guest iOS/Android", description: "Conta Guest pronta para uso imediato no Free Fire.", plans: [{ id: "unit", label: "Unidade", price: 15.00 }], keysStock: 40, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "textura-skins": { order: 13, id: "textura-skins", platform: "ff", platformLabel: "FREE FIRE", name: "Textura Skins", description: "Pacote visual de skins e roupas personalizadas para Free Fire.", plans: [{ id: "acesso", label: "Acesso", price: 15.00 }], keysStock: 50, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" },
+      "reset-key": { order: 14, id: "reset-key", platform: "ff", platformLabel: "FREE FIRE", name: "Reset Key", description: "Reset de HWID/ID para vincular sua key em outro aparelho.", plans: [{ id: "1x", label: "1x Reset", price: 15.00 }], keysStock: 35, status: "online", online: true, promoActive: false, promoDiscount: 0, image: "" }
     };
 
     let PRODUCTS = Object.values(JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
-    let CURRENT_PROMO = { ...DEFAULT_PROMO };
-    let promoDraftActive = false;
+    let currentCategory = "todos";
+    let activeProduct = null;
+    let activePlanIdx = 0;
+    let checkoutItems = []; // itens enviados pro WhatsApp (direto ou carrinho)
     let promoAlreadyShown = false;
 
-    const selectedPlanIndex = {};
-    PRODUCTS.forEach(p => { selectedPlanIndex[p.id] = 0; });
-
-    let currentCategory = "todos";
-    let currentOrder = null;
-    let adminDraft = [];
+    let favs = [];
+    let cart = [];
+    try { favs = JSON.parse(localStorage.getItem("booyah_favs") || "[]"); } catch { favs = []; }
+    try { cart = JSON.parse(localStorage.getItem("booyah_cart") || "[]"); } catch { cart = []; }
 
     function formatBRL(val) {
       return Number(val).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.innerText = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function saveCart() {
+      try { localStorage.setItem("booyah_cart", JSON.stringify(cart)); } catch {}
+      const badge = document.getElementById("cartBadge");
+      badge.innerText = cart.length;
+      badge.classList.toggle("show", cart.length > 0);
+    }
+
+    function normalizeStatus(p) {
+      if (p.status) {
+        const s = String(p.status).toLowerCase().trim();
+        if (s === "manutencao" || s === "manutenção") return "manutencao";
+        if (s === "teste" || s === "em teste") return "teste";
+        if (s === "offline" || s === "off") return "offline";
+        if (s === "online" || s === "on") return "online";
+      }
+      return p.online === false ? "offline" : "online";
+    }
+
+    function getStatusInfo(status, stock) {
+      if (status === "manutencao") return { text: "MANUTENÇÃO", cls: "st-manutencao", btn: "Manutenção", buyable: false };
+      if (status === "teste") return { text: "EM TESTE", cls: "st-teste", btn: "Em teste", buyable: false };
+      if (status === "offline") return { text: "OFFLINE", cls: "st-offline", btn: "Offline", buyable: false };
+      if (stock <= 0) return { text: "ONLINE", cls: "st-online", btn: "Esgotado", buyable: false };
+      return { text: "ONLINE", cls: "st-online", btn: "Ver / Comprar", buyable: true };
     }
 
     function getDiscountedPrice(originalPrice, product) {
@@ -784,77 +1052,62 @@
       return Number(originalPrice);
     }
 
-    function getPlatformBadgeHTML(platform) {
-      if (platform === "android") return `<span class="plat-badge plat-android">🤖 ANDROID</span>`;
-      if (platform === "ios") return `<span class="plat-badge plat-ios">🍎 iOS (iPhone)</span>`;
-      return `<span class="plat-badge plat-ff">🔥 FREE FIRE</span>`;
+    function getMinPrice(product) {
+      const plans = (product.plans && product.plans.length > 0) ? product.plans : [{ price: 15 }];
+      return Math.min(...plans.map(pl => Number(pl.price || 15)));
     }
 
-    function buildProductCardHTML(p) {
-      const activeIdx = selectedPlanIndex[p.id] || 0;
-      const activePlan = (p.plans && p.plans[activeIdx]) || (p.plans && p.plans[0]) || { label: "Plano", price: 15.00 };
+    function buildCardHTML(p) {
+      const status = normalizeStatus(p);
       const stock = Number(p.keysStock ?? 0);
-      const isOnline = Boolean(p.online);
-      const canBuy = isOnline && stock > 0;
+      const stInfo = getStatusInfo(status, stock);
+      const isFav = favs.includes(p.id);
       const isPromo = Boolean(p.promoActive) && Number(p.promoDiscount || 0) > 0;
-      const finalPrice = getDiscountedPrice(activePlan.price, p);
 
-      const statusBadge = isOnline
-        ? `<span class="online-pill">● ONLINE</span>`
-        : `<span class="offline-pill">● OFFLINE</span>`;
+      const baseMin = getMinPrice(p);
+      const finalMin = getDiscountedPrice(baseMin, p);
+      const plusSign = (p.plans && p.plans.length > 1) ? "+" : "";
 
-      const stockBadge = stock > 0
-        ? `<span class="stock-pill">${stock} keys</span>`
-        : `<span class="stock-empty">0 keys</span>`;
-
-      const promoBadgeHTML = isPromo
-        ? `<span class="promo-tag-card">🔥 PROMOÇÃO • -${Number(p.promoDiscount)}% OFF</span>`
-        : "";
-
-      const plansHTML = (p.plans && p.plans.length > 1)
-        ? `<div class="plan-selector">
-            ${p.plans.map((plan, idx) => `
-              <button type="button" class="plan-btn ${idx === activeIdx ? "active" : ""}" data-plan-prod="${p.id}" data-plan-idx="${idx}">
-                <span>${plan.label}</span>
-                <strong>${formatBRL(getDiscountedPrice(plan.price, p))}</strong>
-              </button>
-            `).join("")}
-          </div>`
-        : `<div style="margin-top:12px; font-size:12px; color:var(--neon-gold); font-weight:800;">Plano: ${activePlan.label}</div>`;
-
-      const offlineNotice = !isOnline
-        ? `<div style="margin-top:10px; font-size:11px; color:var(--neon-red); font-weight:700;">⚠️ Indisponível / Offline no momento</div>`
-        : stock === 0
-          ? `<div style="margin-top:10px; font-size:11px; color:var(--neon-red); font-weight:700;">⚠️ Sem keys disponíveis no estoque</div>`
-          : "";
-
-      const priceDisplay = isPromo
-        ? `<span class="old-price">${formatBRL(activePlan.price)}</span><strong class="promo-price">${formatBRL(finalPrice)}</strong>`
-        : `<strong>${formatBRL(activePlan.price)}</strong>`;
+      const coverCls = p.platform === "android" ? "cover-android" : p.platform === "ios" ? "cover-ios" : "cover-ff";
+      const coverImg = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />` : "";
 
       return `
-        <article class="card card-${p.platform} ${isPromo && canBuy ? "is-promo" : ""} ${!canBuy ? "is-offline" : ""}">
-          <div>
-            <div class="card-top">
-              ${getPlatformBadgeHTML(p.platform)}
-              <div class="status-badges">
-                ${statusBadge}
-                ${stockBadge}
+        <article class="card ${isPromo && stInfo.buyable ? "is-promo" : ""} ${!stInfo.buyable ? "is-blocked" : ""}">
+          <div class="card-clickable" data-open-detail="${p.id}">
+            <div class="card-cover ${coverCls}">
+              ${coverImg}
+              <div class="card-cover-overlay"></div>
+              <div class="cover-top-icons">
+                <span class="bolt-badge">⚡</span>
+                <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav-id="${p.id}" aria-label="Favoritar">
+                  ${isFav ? "♥" : "♡"}
+                </button>
+              </div>
+              <div class="cover-label">${p.image ? "" : p.name}</div>
+              <div class="cover-sub">${p.platformLabel} • VER DETALHES</div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-name">${p.name}</div>
+              <div>
+                <div class="card-price-row">
+                  ${isPromo ? `<span class="old-price">${formatBRL(baseMin)}</span>` : ""}
+                  <span class="card-price">${formatBRL(finalMin)}${plusSign}</span>
+                </div>
+                <div class="card-pix-note">À vista no PIX</div>
+              </div>
+
+              <div class="badges-row">
+                <span class="status-chip ${stInfo.cls}">${stInfo.text}</span>
+                <span class="status-chip st-stock">${stock} keys</span>
+                ${isPromo ? `<span class="mini-promo">-${Number(p.promoDiscount)}%</span>` : ""}
               </div>
             </div>
-            ${promoBadgeHTML}
-            <h3>${p.name}</h3>
-            <p>${p.description}</p>
-            ${plansHTML}
-            ${offlineNotice}
           </div>
-          <div class="card-footer">
-            <div class="price-box">
-              <small>${activePlan.label}</small>
-              ${priceDisplay}
-            </div>
-            <button class="buy-btn" ${!canBuy ? "disabled" : ""} data-buy-id="${p.id}">
-              ${!isOnline ? "Offline" : stock === 0 ? "Esgotado" : "Comprar no Zap"}
+
+          <div style="padding: 0 10px 10px;">
+            <button class="buy-btn" ${!stInfo.buyable ? "disabled" : ""} data-open-detail="${p.id}">
+              ${stInfo.buyable ? `🛒 ${stInfo.btn}` : stInfo.btn}
             </button>
           </div>
         </article>
@@ -865,209 +1118,214 @@
       const query = document.getElementById("searchInput").value.toLowerCase().trim();
       const container = document.getElementById("catalogContainer");
 
-      let html = "";
+      let items = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        (p.description || "").toLowerCase().includes(query)
+      );
 
       if (currentCategory === "promos") {
-        const promoItems = PRODUCTS.filter(p =>
-          Boolean(p.promoActive) &&
-          Number(p.promoDiscount || 0) > 0 &&
-          (p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query))
-        );
-
-        if (promoItems.length > 0) {
-          html = `
-            <section class="category-section">
-              <div class="section-header">
-                <h3 class="section-title">🔥 Produtos em Promoção</h3>
-                <span class="section-count">${promoItems.length} ${promoItems.length === 1 ? "item" : "itens"}</span>
-              </div>
-              <div class="grid">
-                ${promoItems.map(buildProductCardHTML).join("")}
-              </div>
-            </section>
-          `;
-        } else {
-          html = `<p style="color:var(--muted); text-align:center; padding:40px 0;">Nenhum produto em promoção no momento.</p>`;
-        }
-      } else {
-        const sections = [
-          { key: "android", title: "🤖 Cheats Android | Free Fire" },
-          { key: "ios", title: "🍎 Cheats iOS | Free Fire" },
-          { key: "ff", title: "🔥 Produtos Free Fire" }
-        ];
-
-        sections.forEach(sec => {
-          if (currentCategory !== "todos" && currentCategory !== sec.key) return;
-
-          const items = PRODUCTS.filter(p =>
-            p.platform === sec.key &&
-            (p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query))
-          );
-
-          if (items.length === 0) return;
-
-          html += `
-            <section class="category-section">
-              <div class="section-header">
-                <h3 class="section-title">${sec.title}</h3>
-                <span class="section-count">${items.length} ${items.length === 1 ? "item" : "itens"}</span>
-              </div>
-              <div class="grid">
-                ${items.map(buildProductCardHTML).join("")}
-              </div>
-            </section>
-          `;
-        });
+        items = items.filter(p => Boolean(p.promoActive) && Number(p.promoDiscount || 0) > 0);
+      } else if (currentCategory === "favs") {
+        items = items.filter(p => favs.includes(p.id));
+      } else if (currentCategory !== "todos") {
+        items = items.filter(p => p.platform === currentCategory);
       }
 
-      if (!html) {
-        html = `<p style="color:var(--muted); text-align:center; padding:40px 0;">Nenhum produto encontrado.</p>`;
+      if (items.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted); text-align:center; padding:42px 12px;">Nenhum produto encontrado aqui.</p>`;
+        return;
       }
 
-      container.innerHTML = html;
+      container.innerHTML = `
+        <div class="section-header">
+          <h3 class="section-title">${
+            currentCategory === "todos" ? "🔥 Catálogo Completo" :
+            currentCategory === "promos" ? "🔥 Promoções Ativas" :
+            currentCategory === "android" ? "🤖 Cheats Android" :
+            currentCategory === "ios" ? "🍎 Cheats iOS" :
+            currentCategory === "ff" ? "🎯 Produtos Free Fire" :
+            "❤️ Seus Favoritos"
+          }</h3>
+          <span class="section-count">${items.length} itens</span>
+        </div>
+        <div class="grid">
+          ${items.map(buildCardHTML).join("")}
+        </div>
+      `;
 
-      container.querySelectorAll("[data-plan-prod]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedPlanIndex[btn.dataset.planProd] = Number(btn.dataset.planIdx);
+      container.querySelectorAll("[data-fav-id]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.favId;
+          if (favs.includes(id)) favs = favs.filter(x => x !== id);
+          else favs.push(id);
+          try { localStorage.setItem("booyah_favs", JSON.stringify(favs)); } catch {}
           renderCatalog();
         });
       });
 
-      container.querySelectorAll("[data-buy-id]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          openWhatsAppModal(btn.dataset.buyId);
-        });
+      container.querySelectorAll("[data-open-detail]").forEach(el => {
+        el.addEventListener("click", () => openDetailModal(el.dataset.openDetail));
       });
     }
 
-    // ==================== POP-UP DE ANÚNCIO ESPECIAL ====================
-    function showPromoPopup(promo) {
-      if (!promo || !promo.active || !promo.title) return;
-      document.getElementById("promoBadgeDisplay").innerText = promo.badge || "AVISO";
-      document.getElementById("promoTitleDisplay").innerText = promo.title;
-      document.getElementById("promoMessageDisplay").innerText = promo.message || "";
+    // DETALHES DO PRODUTO
+    function openDetailModal(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
 
-      const ctaBtn = document.getElementById("promoCtaBtn");
-      ctaBtn.innerText = promo.btnText || "Entendi";
+      activeProduct = p;
+      activePlanIdx = 0;
 
-      if (promo.btnLink && promo.btnLink.trim() !== "") {
-        ctaBtn.href = promo.btnLink.trim();
-        ctaBtn.target = "_blank";
-        ctaBtn.onclick = () => {
-          document.getElementById("promoModal").classList.remove("open");
-        };
-      } else {
-        ctaBtn.href = "javascript:void(0)";
-        ctaBtn.removeAttribute("target");
-        ctaBtn.onclick = (e) => {
-          e.preventDefault();
-          document.getElementById("promoModal").classList.remove("open");
-        };
-      }
+      const status = normalizeStatus(p);
+      const stock = Number(p.keysStock ?? 0);
+      const stInfo = getStatusInfo(status, stock);
+      const isPromo = Boolean(p.promoActive) && Number(p.promoDiscount || 0) > 0;
+      const coverCls = p.platform === "android" ? "cover-android" : p.platform === "ios" ? "cover-ios" : "cover-ff";
 
-      document.getElementById("promoModal").classList.add("open");
-    }
+      document.getElementById("detailTitle").innerText = p.name;
 
-    function updatePromoToggleUI() {
-      const btn = document.getElementById("togglePromoActiveBtn");
-      if (promoDraftActive) {
-        btn.innerText = "ATIVADO";
-        btn.className = "toggle-status-btn btn-set-online";
-      } else {
-        btn.innerText = "DESATIVADO";
-        btn.className = "toggle-status-btn btn-set-offline";
-      }
-    }
+      const coverEl = document.getElementById("detailCover");
+      coverEl.className = `detail-cover ${coverCls}`;
+      coverEl.innerHTML = p.image
+        ? `<img src="${p.image}" alt="${p.name}" />`
+        : `<div style="height:100%; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; color:#fff; padding:14px; text-align:center;">${p.name}</div>`;
 
-    async function savePromoChanges() {
-      const btn = document.getElementById("savePromoBtn");
-      const statusEl = document.getElementById("promoSaveStatus");
-      btn.disabled = true;
-      statusEl.style.color = "var(--muted)";
-      statusEl.innerText = "Salvando anúncio...";
+      document.getElementById("detailBadges").innerHTML = `
+        <span class="status-chip ${stInfo.cls}">${stInfo.text}</span>
+        <span class="status-chip st-stock">${p.platformLabel}</span>
+        <span class="status-chip st-stock">${stock} keys disp.</span>
+        ${isPromo ? `<span class="mini-promo">-${Number(p.promoDiscount)}% OFF</span>` : ""}
+      `;
 
-      const payload = {
-        active: promoDraftActive,
-        badge: document.getElementById("promoBadgeInput").value.trim() || "AVISO",
-        title: document.getElementById("promoTitleInput").value.trim(),
-        message: document.getElementById("promoMessageInput").value.trim(),
-        btnText: document.getElementById("promoBtnTextInput").value.trim() || "Conferir Agora",
-        btnLink: document.getElementById("promoBtnLinkInput").value.trim()
-      };
-
-      try {
-        await set(anuncioRef, payload);
-        CURRENT_PROMO = { ...payload };
-        statusEl.style.color = "var(--neon-green)";
-        statusEl.innerText = payload.active
-          ? "✓ Anúncio especial ativado na entrada da loja!"
-          : "✓ Anúncio salvo como desativado.";
-      } catch (err) {
-        statusEl.style.color = "var(--neon-red)";
-        statusEl.innerText = "Erro ao salvar anúncio: " + err.message;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    // ==================== WHATSAPP CHECKOUT ====================
-    function openWhatsAppModal(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product || !product.online || Number(product.keysStock ?? 0) <= 0) return;
-
-      const planIdx = selectedPlanIndex[product.id] || 0;
-      const plan = (product.plans && product.plans[planIdx]) || (product.plans && product.plans[0]) || { label: "Plano", price: 15.00 };
-      const isPromo = Boolean(product.promoActive) && Number(product.promoDiscount || 0) > 0;
-      const finalPrice = getDiscountedPrice(plan.price, product);
-
-      currentOrder = {
-        productName: product.name,
-        platform: product.platform,
-        platformLabel: product.platformLabel,
-        planLabel: plan.label,
-        price: finalPrice,
-        isPromo: isPromo,
-        discount: Number(product.promoDiscount || 0)
-      };
-
-      const warnBox = document.getElementById("platformWarningBox");
-      if (product.platform === "android") {
+      const warnBox = document.getElementById("detailWarningBox");
+      if (p.platform === "android") {
         warnBox.style.display = "block";
-        warnBox.innerHTML = "⚠️ <b>Atenção:</b> Produto exclusivo para celulares <b>ANDROID</b>.";
-      } else if (product.platform === "ios") {
+        warnBox.innerHTML = "⚠️ Produto exclusivo para celulares <b>ANDROID</b>.";
+      } else if (p.platform === "ios") {
         warnBox.style.display = "block";
-        warnBox.innerHTML = "⚠️ <b>Atenção:</b> Produto exclusivo para <b>iOS (iPhone / iPad)</b>.";
+        warnBox.innerHTML = "⚠️ Produto exclusivo para <b>iOS (iPhone / iPad)</b>.";
       } else {
         warnBox.style.display = "none";
       }
 
-      document.getElementById("selProductName").innerText = currentOrder.productName;
-      document.getElementById("selProductMeta").innerText =
-        `${currentOrder.platformLabel} • ${currentOrder.planLabel}` +
-        (currentOrder.isPromo ? ` • PROMO -${currentOrder.discount}%` : "");
-      document.getElementById("selProductPrice").innerText = formatBRL(currentOrder.price);
+      document.getElementById("detailDesc").innerText = p.description || "Sem descrição cadastrada para este produto.";
 
-      updateMessagePreview();
+      document.getElementById("addToCartBtn").disabled = !stInfo.buyable;
+      document.getElementById("buyNowBtn").disabled = !stInfo.buyable;
+      document.getElementById("buyNowBtn").innerText = stInfo.buyable ? "⚡ Comprar Agora" : stInfo.btn;
+
+      renderDetailPlans();
+      updateDetailPrice();
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function renderDetailPlans() {
+      const wrap = document.getElementById("detailPlanSelector");
+      const plans = (activeProduct && activeProduct.plans) || [{ label: "Plano", price: 15 }];
+      if (plans.length <= 1) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "grid";
+      wrap.innerHTML = plans.map((pl, idx) => `
+        <button type="button" class="plan-opt ${idx === activePlanIdx ? "active" : ""}" data-pidx="${idx}">
+          <span>${pl.label}</span>
+          <strong>${formatBRL(getDiscountedPrice(pl.price, activeProduct))}</strong>
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll("[data-pidx]").forEach(b => {
+        b.addEventListener("click", () => {
+          activePlanIdx = Number(b.dataset.pidx);
+          renderDetailPlans();
+          updateDetailPrice();
+        });
+      });
+    }
+
+    function updateDetailPrice() {
+      if (!activeProduct) return;
+      const plans = activeProduct.plans || [{ label: "Plano", price: 15 }];
+      const plan = plans[activePlanIdx] || plans[0];
+      const finalPrice = getDiscountedPrice(plan.price, activeProduct);
+      document.getElementById("detailSelectedPlan").innerText = `${activeProduct.platformLabel} • ${plan.label}`;
+      document.getElementById("detailPrice").innerText = formatBRL(finalPrice);
+    }
+
+    function getCurrentSelectionItem() {
+      const plans = activeProduct.plans || [{ label: "Plano", price: 15 }];
+      const plan = plans[activePlanIdx] || plans[0];
+      const finalPrice = getDiscountedPrice(plan.price, activeProduct);
+      return {
+        id: activeProduct.id,
+        name: activeProduct.name,
+        platformLabel: activeProduct.platformLabel,
+        planLabel: plan.label,
+        price: finalPrice
+      };
+    }
+
+    // CARRINHO
+    function renderCart() {
+      const list = document.getElementById("cartItemsList");
+      const totalBox = document.getElementById("cartTotalBox");
+      const checkoutBtn = document.getElementById("checkoutCartBtn");
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:26px 0;">Seu carrinho está vazio.</p>`;
+        totalBox.style.display = "none";
+        checkoutBtn.style.display = "none";
+        return;
+      }
+
+      const total = cart.reduce((acc, item) => acc + Number(item.price || 0), 0);
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <strong style="display:block; font-size:13.5px;">${item.name}</strong>
+            <small style="color:var(--cyan); font-size:11px; font-weight:700;">${item.platformLabel} • ${item.planLabel} — ${formatBRL(item.price)}</small>
+          </div>
+          <button type="button" class="cart-remove" data-rm-idx="${idx}">Remover</button>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-rm-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          cart.splice(Number(btn.dataset.rmIdx), 1);
+          saveCart();
+          renderCart();
+        });
+      });
+
+      document.getElementById("cartTotalValue").innerText = formatBRL(total);
+      totalBox.style.display = "flex";
+      checkoutBtn.style.display = "block";
+    }
+
+    // CHECKOUT WHATSAPP
+    function openCheckoutModal(items) {
+      checkoutItems = items;
+      updateWaPreview();
       document.getElementById("whatsappModal").classList.add("open");
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
     function buildWhatsAppText() {
-      if (!currentOrder) return "";
       const name = document.getElementById("custName").value.trim() || "Não informado";
       const phone = document.getElementById("custPhone").value.trim() || "Não informado";
-      const promoLine = currentOrder.isPromo ? `\n• *Promoção aplicada:* -${currentOrder.discount}% OFF` : "";
+      const total = checkoutItems.reduce((acc, it) => acc + Number(it.price || 0), 0);
+
+      const lines = checkoutItems.map((it, i) =>
+        `${i + 1}. *${it.name}* (${it.platformLabel} • ${it.planLabel}) — ${formatBRL(it.price)}`
+      ).join("\n");
 
       return [
         "🔥 *NOVO PEDIDO - BOOYAH VIP STORE*",
         "",
-        `• *Produto:* ${currentOrder.productName}`,
-        `• *Plataforma:* ${currentOrder.platformLabel}`,
-        `• *Plano:* ${currentOrder.planLabel}${promoLine}`,
-        `• *Valor:* ${formatBRL(currentOrder.price)}`,
+        lines,
+        "",
+        `• *Total:* ${formatBRL(total)}`,
         `• *Nome/Nick:* ${name}`,
         `• *WhatsApp:* ${phone}`,
         "",
@@ -1075,249 +1333,134 @@
       ].join("\n");
     }
 
-    function updateMessagePreview() {
+    function updateWaPreview() {
       document.getElementById("waMessagePreview").innerText = buildWhatsAppText();
     }
 
-    function sendWhatsAppToAdmin(phone) {
+    // POP-UP ANÚNCIO ESPECIAL
+    function showPromoPopup(promo) {
+      if (!promo || !promo.active || !promo.title) return;
+      document.getElementById("promoBadgeDisplay").innerText = promo.badge || "AVISO";
+      document.getElementById("promoTitleDisplay").innerText = promo.title;
+      document.getElementById("promoMessageDisplay").innerText = promo.message || "";
+      const cta = document.getElementById("promoCtaBtn");
+      cta.innerText = promo.btnText || "Entendi";
+
+      if (promo.btnLink && promo.btnLink.trim() !== "") {
+        cta.href = promo.btnLink.trim();
+        cta.target = "_blank";
+        cta.onclick = () => document.getElementById("promoModal").classList.remove("open");
+      } else {
+        cta.href = "javascript:void(0)";
+        cta.removeAttribute("target");
+        cta.onclick = (e) => {
+          e.preventDefault();
+          document.getElementById("promoModal").classList.remove("open");
+        };
+      }
+      document.getElementById("promoModal").classList.add("open");
+    }
+
+    // EVENTOS
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
+      document.querySelectorAll(".drawer-item[data-cat]").forEach(d => d.classList.toggle("active", d.dataset.cat === cat));
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      renderCatalog();
+    }
+
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setCategory(t.dataset.cat)));
+    document.querySelectorAll(".drawer-item[data-cat]").forEach(d => d.addEventListener("click", () => setCategory(d.dataset.cat)));
+
+    document.getElementById("openDrawerBtn").addEventListener("click", () => document.getElementById("drawerBackdrop").classList.add("open"));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => document.getElementById("drawerBackdrop").classList.remove("open"));
+    document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "drawerBackdrop") document.getElementById("drawerBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("toggleSearchBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("searchBarWrap");
+      wrap.classList.toggle("open");
+      if (wrap.classList.contains("open")) document.getElementById("searchInput").focus();
+    });
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+
+    document.getElementById("closeDetailModal").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+    document.getElementById("addToCartBtn").addEventListener("click", () => {
+      if (!activeProduct) return;
+      cart.push(getCurrentSelectionItem());
+      saveCart();
+      document.getElementById("detailModal").classList.remove("open");
+      showToast("✓ Adicionado ao carrinho!");
+    });
+    document.getElementById("buyNowBtn").addEventListener("click", () => {
+      if (!activeProduct) return;
+      const item = getCurrentSelectionItem();
+      document.getElementById("detailModal").classList.remove("open");
+      openCheckoutModal([item]);
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      document.getElementById("cartModal").classList.add("open");
+    });
+    document.getElementById("closeCartModal").addEventListener("click", () => document.getElementById("cartModal").classList.remove("open"));
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+      openCheckoutModal([...cart]);
+    });
+
+    document.getElementById("closeWaModal").addEventListener("click", () => document.getElementById("whatsappModal").classList.remove("open"));
+    document.getElementById("custName").addEventListener("input", updateWaPreview);
+    document.getElementById("custPhone").addEventListener("input", updateWaPreview);
+
+    document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
+      const phone = document.getElementById("custPhone").value.trim();
       if (phone.length < 8) {
         alert("Digite seu WhatsApp com DDD antes de continuar.");
         return;
       }
-      const encodedText = encodeURIComponent(buildWhatsAppText());
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
-      window.open(url, "_blank");
-    }
-
-    // ==================== ADMIN ====================
-    function openAdminModal() {
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminPinError").innerText = "";
-      document.getElementById("adminSaveStatus").innerText = "";
-      document.getElementById("promoSaveStatus").innerText = "";
-      document.getElementById("adminLoginBox").style.display = "block";
-      document.getElementById("adminPanelContent").style.display = "none";
-      document.getElementById("adminModal").classList.add("open");
-    }
-
-    function verifyAdminPin() {
-      const typedPin = document.getElementById("adminPinInput").value.trim();
-      const errBox = document.getElementById("adminPinError");
-
-      if (typedPin !== ADMIN_PIN) {
-        errBox.innerText = "PIN incorreto. Tente novamente.";
-        return;
-      }
-
-      errBox.innerText = "";
-      adminDraft = JSON.parse(JSON.stringify(PRODUCTS));
-
-      promoDraftActive = Boolean(CURRENT_PROMO.active);
-      document.getElementById("promoBadgeInput").value = CURRENT_PROMO.badge || "TESTE GRÁTIS";
-      document.getElementById("promoTitleInput").value = CURRENT_PROMO.title || "";
-      document.getElementById("promoMessageInput").value = CURRENT_PROMO.message || "";
-      document.getElementById("promoBtnTextInput").value = CURRENT_PROMO.btnText || "Conferir Agora";
-      document.getElementById("promoBtnLinkInput").value = CURRENT_PROMO.btnLink || "";
-      updatePromoToggleUI();
-
-      document.getElementById("adminLoginBox").style.display = "none";
-      document.getElementById("adminPanelContent").style.display = "block";
-      renderAdminProducts();
-    }
-
-    function renderAdminProducts() {
-      const listEl = document.getElementById("adminProductsList");
-      listEl.innerHTML = adminDraft.map((p, idx) => `
-        <div class="admin-row">
-          <div class="admin-row-top">
-            <div>
-              <strong style="font-size:14px;">${p.name}</strong>
-              <small style="display:block; font-size:11px; color:var(--muted);">${p.platformLabel}</small>
-            </div>
-            <span class="${p.online ? "online-pill" : "offline-pill"}">
-              ${p.online ? "ONLINE" : "OFFLINE"}
-            </span>
-          </div>
-
-          <div class="admin-row-controls">
-            <div class="stock-input-group">
-              <label for="stock_${idx}">Keys:</label>
-              <input
-                type="number"
-                inputmode="numeric"
-                min="0"
-                id="stock_${idx}"
-                class="form-control stock-num"
-                value="${Number(p.keysStock ?? 0)}"
-              />
-            </div>
-            <button
-              type="button"
-              class="toggle-status-btn ${p.online ? "btn-set-offline" : "btn-set-online"}"
-              data-toggle-idx="${idx}"
-            >
-              ${p.online ? "Colocar OFFLINE" : "Colocar ONLINE"}
-            </button>
-          </div>
-
-          <div class="admin-promo-row">
-            <div class="stock-input-group">
-              <label for="disc_${idx}">Promo %:</label>
-              <input
-                type="number"
-                inputmode="numeric"
-                min="0"
-                max="99"
-                id="disc_${idx}"
-                class="form-control stock-num"
-                value="${Number(p.promoDiscount ?? 0)}"
-              />
-            </div>
-            <button
-              type="button"
-              class="toggle-status-btn ${p.promoActive ? "btn-promo-on" : "btn-promo-off"}"
-              data-promo-idx="${idx}"
-            >
-              ${p.promoActive ? "🔥 PROMO ATIVA" : "Ativar Promoção"}
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      listEl.querySelectorAll("[data-toggle-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const i = Number(btn.dataset.toggleIdx);
-          adminDraft[i].online = !adminDraft[i].online;
-          renderAdminProducts();
-        });
-      });
-
-      listEl.querySelectorAll("[data-promo-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const i = Number(btn.dataset.promoIdx);
-          adminDraft[i].promoActive = !adminDraft[i].promoActive;
-          renderAdminProducts();
-        });
-      });
-    }
-
-    async function saveAdminChanges() {
-      const saveBtn = document.getElementById("saveAdminBtn");
-      const statusEl = document.getElementById("adminSaveStatus");
-      saveBtn.disabled = true;
-      statusEl.style.color = "var(--muted)";
-      statusEl.innerText = "Salvando no Realtime Database...";
-
-      try {
-        for (let idx = 0; idx < adminDraft.length; idx++) {
-          const item = adminDraft[idx];
-          const stockInput = document.getElementById(`stock_${idx}`);
-          const parsedStock = stockInput ? parseInt(stockInput.value, 10) : Number(item.keysStock ?? 0);
-          item.keysStock = isNaN(parsedStock) || parsedStock < 0 ? 0 : parsedStock;
-
-          const discInput = document.getElementById(`disc_${idx}`);
-          const parsedDisc = discInput ? parseInt(discInput.value, 10) : Number(item.promoDiscount ?? 0);
-          item.promoDiscount = isNaN(parsedDisc) || parsedDisc < 0 ? 0 : Math.min(parsedDisc, 99);
-
-          await set(ref(db, "loja/" + item.id), item);
-        }
-
-        PRODUCTS = JSON.parse(JSON.stringify(adminDraft));
-        renderCatalog();
-
-        statusEl.style.color = "var(--neon-green)";
-        statusEl.innerText = "✓ Produtos e promoções salvos no Firebase!";
-        setTimeout(() => closeModal("adminModal"), 700);
-      } catch (err) {
-        statusEl.style.color = "var(--neon-red)";
-        statusEl.innerText = "Erro ao salvar: " + err.message;
-      } finally {
-        saveBtn.disabled = false;
-      }
-    }
-
-    // ==================== EVENTOS ====================
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        currentCategory = tab.dataset.cat;
-        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        renderCatalog();
-      });
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppText())}`, "_blank");
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderCatalog);
-    document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
-    document.getElementById("verifyPinBtn").addEventListener("click", verifyAdminPin);
-    document.getElementById("saveAdminBtn").addEventListener("click", saveAdminChanges);
-    document.getElementById("savePromoBtn").addEventListener("click", savePromoChanges);
-    document.getElementById("togglePromoActiveBtn").addEventListener("click", () => {
-      promoDraftActive = !promoDraftActive;
-      updatePromoToggleUI();
-    });
-
-    document.getElementById("closePromoBtn").addEventListener("click", () => {
-      document.getElementById("promoModal").classList.remove("open");
-    });
-
+    document.getElementById("closePromoBtn").addEventListener("click", () => document.getElementById("promoModal").classList.remove("open"));
     document.getElementById("promoModal").addEventListener("click", (e) => {
-      if (e.target.id === "promoModal") {
-        document.getElementById("promoModal").classList.remove("open");
-      }
+      if (e.target.id === "promoModal") document.getElementById("promoModal").classList.remove("open");
     });
 
-    document.getElementById("custName").addEventListener("input", updateMessagePreview);
-    document.getElementById("custPhone").addEventListener("input", updateMessagePreview);
+    document.getElementById("drawerSupportLink").href =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Preciso de suporte na BOOYAH VIP STORE.")}`;
 
-    document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
-      const phone = document.getElementById("custPhone").value.trim();
-      sendWhatsAppToAdmin(phone);
-    });
-
-    document.querySelectorAll("[data-close]").forEach(btn => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.close));
-    });
-
-    document.getElementById("headerSupportLink").href =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Preciso de suporte na loja.")}`;
-
+    saveCart();
     renderCatalog();
 
-    // Escuta o anúncio especial (pop-up flutuante) em tempo real
+    // FIREBASE REALTIME SYNC
     onValue(anuncioRef, (snapshot) => {
       if (snapshot.exists()) {
-        CURRENT_PROMO = { ...DEFAULT_PROMO, ...snapshot.val() };
-        if (CURRENT_PROMO.active && !promoAlreadyShown) {
+        const promo = snapshot.val();
+        if (promo.active && !promoAlreadyShown) {
           promoAlreadyShown = true;
-          showPromoPopup(CURRENT_PROMO);
+          showPromoPopup(promo);
         }
       }
     });
 
-    // Escuta estoque/status/promoções dos produtos em tempo real
     get(lojaRef).then((snap) => {
-      if (!snap.exists()) {
-        return set(lojaRef, DEFAULT_PRODUCTS);
-      }
+      if (!snap.exists()) return set(lojaRef, DEFAULT_PRODUCTS);
     }).catch(() => {}).finally(() => {
       onValue(lojaRef, (snapshot) => {
-        if (!snapshot.exists()) {
-          document.getElementById("dbSyncLabel").innerText = "Online • Banco vazio";
-          return;
-        }
+        if (!snapshot.exists()) return;
         const raw = snapshot.val();
         const list = Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw || {});
         if (list.length > 0) {
           list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
           PRODUCTS = list;
-          PRODUCTS.forEach(p => {
-            if (selectedPlanIndex[p.id] === undefined) selectedPlanIndex[p.id] = 0;
-          });
           renderCatalog();
         }
         document.getElementById("dbSyncLabel").innerText = "Online • Tempo real";
       }, () => {
-        document.getElementById("dbSyncLabel").innerText = "Erro ao conectar";
+        document.getElementById("dbSyncLabel").innerText = "Offline";
       });
     });
   </script>
