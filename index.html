@@ -503,6 +503,71 @@
       cursor: not-allowed;
     }
 
+    /* DOWNLOADS LIST */
+    .dl-notice {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .dl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-card {
+      background: linear-gradient(180deg, #121622 0%, #0b0d14 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dl-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .dl-desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
+      color: #061018;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+      margin-top: 2px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+
     /* MODALS */
     .modal-backdrop {
       position: fixed;
@@ -847,6 +912,7 @@
       <button class="drawer-item" data-cat="ios">🍎 Cheats iOS</button>
       <button class="drawer-item" data-cat="ff">🎯 Produtos Free Fire</button>
       <button class="drawer-item" data-cat="favs">❤️ Favoritos</button>
+      <button class="drawer-item" data-cat="downloads" style="border-color: rgba(0,240,255,0.35); color: var(--cyan);">📥 Downloads</button>
       <a id="drawerSupportLink" href="#" target="_blank" class="drawer-item" style="text-decoration:none; color:var(--whatsapp); margin-top:auto;">💬 Suporte WhatsApp</a>
     </aside>
   </div>
@@ -969,6 +1035,7 @@
     const db = getDatabase(app);
     const lojaRef = ref(db, "loja");
     const anuncioRef = ref(db, "anuncio");
+    const downloadsRef = ref(db, "downloads");
 
     const STANDARD_PLANS = [
       { id: "1d", label: "1 Dia", price: 15.00 },
@@ -996,10 +1063,11 @@
     };
 
     let PRODUCTS = Object.values(JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
+    let DOWNLOADS = [];
     let currentCategory = "todos";
     let activeProduct = null;
     let activePlanIdx = 0;
-    let checkoutItems = []; // itens enviados pro WhatsApp (direto ou carrinho)
+    let checkoutItems = [];
     let promoAlreadyShown = false;
 
     let favs = [];
@@ -1114,7 +1182,61 @@
       `;
     }
 
+    function renderDownloads() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const container = document.getElementById("catalogContainer");
+
+      const items = DOWNLOADS.filter(d =>
+        (d.name || "").toLowerCase().includes(query) ||
+        (d.description || "").toLowerCase().includes(query) ||
+        (d.platform || "").toLowerCase().includes(query)
+      );
+
+      let html = `
+        <div class="section-header">
+          <h3 class="section-title" style="color:var(--cyan);">📥 Área de Downloads</h3>
+          <span class="section-count">${items.length} arquivos</span>
+        </div>
+        <div class="dl-notice">
+          🔑 <b>Aviso:</b> Você pode baixar e instalar o aplicativo antes mesmo de comprar. Para entrar e usar as funções, é necessário ter uma <b>Key ativa</b>.
+        </div>
+      `;
+
+      if (items.length === 0) {
+        html += `<p style="color:var(--muted); text-align:center; padding:36px 12px;">Nenhum arquivo de download adicionado ainda.</p>`;
+        container.innerHTML = html;
+        return;
+      }
+
+      html += `<div class="dl-list">` + items.map(d => {
+        const platLabel = d.platform === "ios" ? "iOS" : d.platform === "ff" ? "FREE FIRE" : "ANDROID";
+        const versionTag = d.version ? `<span class="status-chip st-stock">v${d.version}</span>` : "";
+        return `
+          <div class="dl-card">
+            <div class="dl-head">
+              <div class="dl-title">${d.name || "Arquivo"}</div>
+              <div class="badges-row">
+                <span class="status-chip st-teste">${platLabel}</span>
+                ${versionTag}
+              </div>
+            </div>
+            ${d.description ? `<p class="dl-desc">${d.description}</p>` : ""}
+            <a href="${d.url || "#"}" target="_blank" rel="noopener noreferrer" class="dl-btn">
+              ⬇️ Baixar Arquivo
+            </a>
+          </div>
+        `;
+      }).join("") + `</div>`;
+
+      container.innerHTML = html;
+    }
+
     function renderCatalog() {
+      if (currentCategory === "downloads") {
+        renderDownloads();
+        return;
+      }
+
       const query = document.getElementById("searchInput").value.toLowerCase().trim();
       const container = document.getElementById("catalogContainer");
 
@@ -1446,6 +1568,14 @@
       }
     });
 
+    onValue(downloadsRef, (snapshot) => {
+      const raw = snapshot.val();
+      const list = raw ? (Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw)) : [];
+      list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+      DOWNLOADS = list;
+      if (currentCategory === "downloads") renderDownloads();
+    });
+
     get(lojaRef).then((snap) => {
       if (!snap.exists()) return set(lojaRef, DEFAULT_PRODUCTS);
     }).catch(() => {}).finally(() => {
@@ -1456,7 +1586,7 @@
         if (list.length > 0) {
           list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
           PRODUCTS = list;
-          renderCatalog();
+          if (currentCategory !== "downloads") renderCatalog();
         }
         document.getElementById("dbSyncLabel").innerText = "Online • Tempo real";
       }, () => {
